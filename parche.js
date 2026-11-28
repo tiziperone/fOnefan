@@ -1625,50 +1625,51 @@
       </div>`;
   }
 
-  async function bloqueResultados(race) {
+    async function bloqueResultados(race) {
     const now = Date.now();
+    const whens = (race.sessions || []).map(s => Date.parse(s.when)).filter(t => !isNaN(t));
+    if (!whens.length) return '';
+
+    const desde = Math.min(...whens) - 2 * 86400000;
+    const hasta = Math.max(...whens) + 2 * 86400000;
+
+    let todas = [];
+    try { todas = await sesionesOF1(); }
+    catch (e) { console.warn('[fOnefan] sesiones:', e.message); }
+
+    const terminadas = todas
+      .filter(s => {
+        const inicio = Date.parse(s.date_start);
+        if (isNaN(inicio) || inicio < desde || inicio > hasta) return false;
+        const fin = Date.parse(s.date_end) || inicio + 2 * 3600000;
+        return fin < now;
+      })
+      .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
+
     const partes = [];
     let hayClasificacion = false;
-    const whens = (race.sessions || []).map(s => Date.parse(s.when)).filter(t => !isNaN(t));
 
-    if (whens.length) {
-      const desde = Math.min(...whens) - 2 * 86400000;
-      const hasta = Math.max(...whens) + 2 * 86400000;
-      let todas = [];
-      try {
-        todas = await sesionesOF1();
-      } catch (e) {
-        console.warn('[fOnefan] lista de sesiones no disponible:', e.message);
-      }
-
-      const terminadas = todas
-        .filter(s => {
-          const inicio = Date.parse(s.date_start);
-          if (isNaN(inicio) || inicio < desde || inicio > hasta) return false;
-          const fin = Date.parse(s.date_end) || inicio + 2 * 3600000;
-          return fin < now;
-        })
-        .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
-
-      for (const s of terminadas) {
-        try {
-          const top = await topSesion(s);
-          if (!top.length) continue;
-          const titulo = etiquetaSesionTop(s.session_name);
-          if (titulo === 'Clasificación') hayClasificacion = true;
-          partes.push(tarjetaTop(titulo, top));
-        } catch (e) {
-          console.warn('[fOnefan] sesión', s.session_name, 'no disponible:', e.message);
+    for (const s of terminadas) {
+      let top = [];
+      for (let i = 0; i < 3 && !top.length; i++) {
+        try { top = await topSesion(s); }
+        catch (e) {
+          console.warn('[fOnefan] reintento', s.session_name, e.message);
+          await sleepP(1500 * (i + 1));
         }
       }
+      if (!top.length) continue;
+      const titulo = etiquetaSesionTop(s.session_name);
+      if (titulo === 'Clasificación') hayClasificacion = true;
+      partes.push(tarjetaTop(titulo, top));
     }
 
     if (!hayClasificacion) {
       try {
         const data = await a0_0x5632f4(race.round);
         if (data && data.quali && data.quali.length) {
-          const quali = data.quali.slice(0, 3).map(q => ({ pos: q.pos, name: q.name, time: q.time }));
-          partes.push(tarjetaTop('Clasificación', quali));
+          partes.push(tarjetaTop('Clasificación', data.quali.slice(0, 3)
+            .map(q => ({ pos: q.pos, name: q.name, time: q.time }))));
         }
       } catch (e) {
         console.warn('[fOnefan] clasificación no disponible:', e.message);
