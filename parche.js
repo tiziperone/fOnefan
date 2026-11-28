@@ -1641,8 +1641,8 @@
       .filter(s => {
         const inicio = Date.parse(s.date_start);
         if (isNaN(inicio) || inicio < desde || inicio > hasta) return false;
-        const fin = Date.parse(s.date_end) || inicio + 2 * 3600000;
-        return fin < now;
+        const fin = Date.parse(s.date_end) || (inicio + 2 * 3600000);
+        return fin < now || now > inicio + 2 * 3600000;
       })
       .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
 
@@ -1650,19 +1650,22 @@
     let hayClasificacion = false;
 
     for (const s of terminadas) {
-      let top = [];
-      for (let i = 0; i < 3 && !top.length; i++) {
-        try { top = await topSesion(s); }
-        catch (e) {
-          console.warn('[fOnefan] reintento', s.session_name, e.message);
-          await sleepP(1500 * (i + 1));
-        }
-      }
-      if (!top.length) continue;
-      const titulo = etiquetaSesionTop(s.session_name);
-      if (titulo === 'Clasificación') hayClasificacion = true;
-      partes.push(tarjetaTop(titulo, top));
+  let top = [];
+  for (let i = 0; i < 3 && !top.length; i++) {
+    try { top = await topSesion(s); }
+    catch (e) {
+      console.warn('[fOnefan] reintento', s.session_name, e.message);
+      await sleepP(1500 * (i + 1));
     }
+  }
+  const titulo = etiquetaSesionTop(s.session_name);
+  if (titulo === 'Clasificación') hayClasificacion = true;
+  if (!top.length) {
+    partes.push(`<div class="box" style="margin-top:12px"><h4>🏁 ${esc(titulo)}</h4><p class="muted" style="font-size:14px">Resultados todavía no publicados.</p></div>`);
+    continue;
+  }
+  partes.push(tarjetaTop(titulo, top));
+}
 
     if (!hayClasificacion) {
       try {
