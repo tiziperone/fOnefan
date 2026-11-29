@@ -2134,13 +2134,14 @@ function proximaSesion(race) {
 
 function climaEstado(code, dia) {
   if (code === 0) return dia ? ['☀️', 'Despejado'] : ['🌙', 'Despejado'];
-if (code === 1 || code === 2) return dia ? ['🌤️', 'Algo nublado'] : ['nocheNublada', 'Algo nublado'];
-if (code === 45 || code === 48) return ['🌫️', 'Niebla'];
+  if (code === 1 || code === 2) return dia ? ['🌤️', 'Algo nublado'] : ['nocheNublada', 'Algo nublado'];
+  if (code === 3) return dia ? ['☁️', 'Nublado'] : ['nocheNublada', 'Nublado'];
+  if (code === 45 || code === 48) return ['🌫️', 'Niebla'];
   if (code >= 51 && code <= 57) return ['🌦️', 'Llovizna'];
   if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ['🌧️', 'Lluvia'];
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ['🌨️', 'Nieve'];
   if (code >= 95) return ['⛈️', 'Tormenta'];
-  return ['🌡️', 'Variable'];
+  return ['🌤️', 'Variable'];
 }
 
 async function climaFetch(c, raceId) {
