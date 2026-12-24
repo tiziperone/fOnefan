@@ -604,3 +604,8 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+#v-prueba .svg-box { background: transparent; border: 0; padding: 10px 0; }
+#v-prueba .prueba-trz { width: 100%; height: auto; max-height: 340px; display: block; }
+#v-prueba .prueba-trz path { vector-effect: non-scaling-stroke; }
+#v-prueba .sec-head { margin-top: 10px; }
+#v-prueba .prueba-trz { width: 100%; height: auto; max-height: 340px; display: block; }
