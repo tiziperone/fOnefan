@@ -2078,6 +2078,7 @@
     tick();
     setInterval(tick, 2500);
     syncTop();
+    supa.auth.getUser().then(({ data: { user } }) => actualizarBotonCuenta(user));
   });
 
   /* ==========================================================
@@ -2370,11 +2371,40 @@ async function favCargarNube() {
   });
 }
 
-async function loginEmail(email, password) {
+async function loginEmail(identificador, password) {
+  let email = identificador.trim();
+
+  if (!email.includes('@')) {
+    const { data, error } = await supa
+      .from('perfiles')
+      .select('email')
+      .ilike('usuario', email)
+      .maybeSingle();
+    if (error || !data) {
+      return { error: { message: 'Usuario o contraseña incorrectos.' } };
+    }
+    email = data.email;
+  }
+
   return supa.auth.signInWithPassword({ email, password });
 }
-async function registroEmail(email, password) {
-  return supa.auth.signUp({ email, password });
+function mensajeErrorCuenta(err) {
+  const txt = (err && err.message) || '';
+  if (/rate limit/i.test(txt)) return 'Se alcanzó el límite de mails por hoy. Probá de nuevo en un rato.';
+  if (/database error saving new user/i.test(txt)) return 'No pudimos crear la cuenta. Probá con otro nombre de usuario.';
+  if (/already registered|already been registered|user already/i.test(txt)) return 'Ya existe una cuenta con ese email.';
+  if (/invalid login credentials/i.test(txt)) return 'Usuario o contraseña incorrectos.';
+  if (/password should be at least/i.test(txt)) return 'La contraseña debe tener al menos 6 caracteres.';
+  if (/invalid email/i.test(txt)) return 'El email no es válido.';
+  return 'Ocurrió un error. Probá de nuevo.';
+}
+
+async function registroEmail(email, password, usuario) {
+  return supa.auth.signUp({
+    email,
+    password,
+    options: { data: { usuario } }
+  });
 }
 async function loginGoogle() {
   return supa.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href } });
@@ -2383,8 +2413,15 @@ async function logout() {
   await supa.auth.signOut();
 }
 
-supa.auth.onAuthStateChange(async (evento) => {
-  if (evento === 'SIGNED_IN') await favCargarNube();
+function actualizarBotonCuenta(user) {
+  const btn = document.getElementById('btnCuenta');
+  if (!btn) return;
+  btn.textContent = user ? 'Cerrar sesión' : 'Ingresar';
+}
+
+supa.auth.onAuthStateChange((evento, session) => {
+  actualizarBotonCuenta(session?.user ?? null);
+  if (evento === 'SIGNED_IN') setTimeout(favCargarNube, 0);
 });
 
 window.foSupa = supa;
@@ -2411,7 +2448,11 @@ async function cuentaRender() {
   titulo.textContent = cuentaModo === 'login' ? 'Ingresá' : 'Creá tu cuenta';
   cuerpo.innerHTML = `
     <form id="cuentaForm" style="display:grid;gap:12px">
-      <input type="email" name="email" placeholder="Email" required
+    ${cuentaModo === 'registro' ? `
+  <input type="text" name="usuario" placeholder="Nombre de usuario" required minlength="3" maxlength="20"
+    pattern="[A-Za-z0-9_.]+" title="Solo letras, números, punto o guion bajo"
+    style="background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px">` : ''}
+      <input type="text" name="email" placeholder="Email o nombre de usuario" required
         style="background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px">
       <input type="password" name="password" placeholder="Contraseña (mínimo 6)" required minlength="6"
         style="background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px">
@@ -2442,7 +2483,12 @@ async function cuentaRender() {
 }
 
 document.addEventListener('click', async e => {
-  if (e.target.closest('#btnCuenta')) { cuentaAbrir(); return; }
+  if (e.target.closest('#btnCuenta')) {
+  const { data: { user } } = await supa.auth.getUser();
+  if (user) { await logout(); cuentaCerrar(); return; }
+  cuentaAbrir();
+  return;
+}
   if (e.target.closest('[data-cerrar-cuenta]')) { cuentaCerrar(); return; }
 
   const acc = e.target.closest('[data-cuenta]');
@@ -2472,15 +2518,13 @@ document.addEventListener('submit', async e => {
   const msg = document.getElementById('cuentaMsg');
   msg.textContent = 'Procesando…';
 
-  const res = cuentaModo === 'login'
-    ? await loginEmail(email, password)
-    : await registroEmail(email, password);
+const usuario = (fd.get('usuario') || '').trim();
+const res = cuentaModo === 'login'
+  ? await loginEmail(email, password)
+  : await registroEmail(email, password, usuario);
 
-  if (res.error) {
-    const txt = res.error.message || '';
-    msg.textContent = /rate limit/i.test(txt)
-      ? 'Se alcanzó el límite de mails por hoy. Probá de nuevo en un rato.'
-      : txt;
+    if (res.error) {
+    msg.textContent = mensajeErrorCuenta(res.error);
     return;
   }
   if (cuentaModo === 'registro' && !res.data.session) {
