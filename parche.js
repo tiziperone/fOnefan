@@ -2648,6 +2648,70 @@
     if (btn) btn.addEventListener('click', () => pruebaMontar());
   });
 */
+/* ==========================================================
+   CUENTA Y FAVORITOS (Supabase)
+   ========================================================== */
+const SUPA_URL = 'https://eeqsgemzjlnxjeigkrfc.supabase.co';
+const SUPA_KEY = 'sb_publishable_OE0yowPBMRKviouyOGkS3w_Xu4xrLtB';
+const supa = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const FAV_LS = 'fo-fav';
+
+function favLocal() {
+  try { return JSON.parse(localStorage.getItem(FAV_LS) || '{}'); } catch (e) { return {}; }
+}
+function favGuardarLocal(f) {
+  try { localStorage.setItem(FAV_LS, JSON.stringify(f)); } catch (e) {}
+}
+
+// Guarda al instante en localStorage y sincroniza con la nube si hay sesión
+async function favGuardar(cambios) {
+  const f = { ...favLocal(), ...cambios, actualizado: Date.now() };
+  favGuardarLocal(f);
+  const { data: { user } } = await supa.auth.getUser();
+  if (!user) return;
+  const { error } = await supa.from('preferencias').upsert({
+    user_id: user.id,
+    piloto_fav: f.piloto_fav ?? null,
+    circuito_fav: f.circuito_fav ?? null,
+    podio: f.podio ?? [],
+    actualizado: new Date().toISOString()
+  });
+  if (error) console.warn('[fOnefan] no se pudo sincronizar:', error.message);
+}
+
+async function favCargarNube() {
+  const { data: { user } } = await supa.auth.getUser();
+  if (!user) return;
+  const { data, error } = await supa.from('preferencias')
+    .select('*').eq('user_id', user.id).maybeSingle();
+  if (error) { console.warn('[fOnefan] error al cargar favoritos:', error.message); return; }
+  if (data) favGuardarLocal({
+    piloto_fav: data.piloto_fav,
+    circuito_fav: data.circuito_fav,
+    podio: data.podio || [],
+    actualizado: Date.now()
+  });
+}
+
+async function loginEmail(email, password) {
+  return supa.auth.signInWithPassword({ email, password });
+}
+async function registroEmail(email, password) {
+  return supa.auth.signUp({ email, password });
+}
+async function loginGoogle() {
+  return supa.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href } });
+}
+async function logout() {
+  await supa.auth.signOut();
+}
+
+supa.auth.onAuthStateChange(async (evento) => {
+  if (evento === 'SIGNED_IN') await favCargarNube();
+});
+
+window.foSupa = supa;
 
   engancharContenedor('calGrid', () => { addTracksToCalendar(); marcarCarreraEnCurso(); });
   engancharContenedor('upList', () => { addTracksToUpcoming(); marcarCarreraEnCurso(); });
