@@ -268,6 +268,10 @@
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sinAcentos = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
   const LIVE = () => (typeof a0_0x484245 !== 'undefined' && a0_0x484245) || {};
+  const idEscuderia = nombre => {
+  const t = (LIVE().teams || []).find(x => x.name === nombre);
+  return (t && t.id) ? t.id : String(nombre || '').toLowerCase().replace(/\s+/g, '-');
+};
   const pad = n => String(n).padStart(2, '0');
   const TZ_AR = 'America/Argentina/Buenos_Aires';
   const TITULO_CHANCES = /pilotos con chances/i;
@@ -656,6 +660,8 @@
 
     grid.innerHTML = list.map((t, i) => {
       const src = logoSrc(t.name);
+      const estrella = 
+        `<button class="fav-btn" data-fav="escuderia" data-id="${esc(idEscuderia(t.name))}" aria-label="Favorito">☆</button>`;
       return `
         <article class="glass dcard parche-card" data-team-name="${esc(t.name)}" style="--c:${t.color}">
           <div class="dc-hel team-hel">
@@ -664,8 +670,10 @@
           <div class="dhead"><span class="dnum">${pad(i + 1)}</span></div>
           <h3>${esc(t.name)}</h3>
           <div class="dfoot"><span>${t.pts} pts</span><span>Ver ficha →</span></div>
+          ${estrella}
         </article>`;
     }).join('');
+    tarjetasFavRefrescar();
   }
 
   const sleepP = ms => new Promise(r => setTimeout(r, ms));
@@ -2067,6 +2075,7 @@
       renderHofPilotos();
       checkHistoryLoad();
       checkMotores();
+      agregarEstrellasFav();
     } catch (err) {
       console.warn('[parche fOnefan]', err);
     }
@@ -2351,6 +2360,7 @@ async function favGuardar(cambios) {
     user_id: user.id,
     piloto_fav: f.piloto_fav ?? null,
     circuito_fav: f.circuito_fav ?? null,
+    escuderia_fav: f.escuderia_fav ?? null,
     podio: f.podio ?? [],
     actualizado: new Date().toISOString()
   });
@@ -2366,6 +2376,7 @@ async function favCargarNube() {
   if (data) favGuardarLocal({
     piloto_fav: data.piloto_fav,
     circuito_fav: data.circuito_fav,
+    escuderia_fav: data.escuderia_fav ?? favLocal().escuderia_fav ?? null,
     podio: data.podio || [],
     actualizado: Date.now()
   });
@@ -2504,7 +2515,9 @@ document.addEventListener('click', async e => {
     const tipo = fav.dataset.fav;
     const id = fav.dataset.id;
     const actual = favLocal();
-    const clave = tipo === 'piloto' ? 'piloto_fav' : 'circuito_fav';
+    const clave = tipo === 'piloto' ? 'piloto_fav'
+      : tipo === 'escuderia' ? 'escuderia_fav'
+      : 'circuito_fav';
     await favGuardar({ [clave]: actual[clave] === id ? null : id });
     tarjetasFavRefrescar();
   }
@@ -2537,14 +2550,16 @@ const res = cuentaModo === 'login'
 function tarjetasFavRefrescar() {
   const f = favLocal();
   document.querySelectorAll('[data-fav]').forEach(b => {
-    const clave = b.dataset.fav === 'piloto' ? 'piloto_fav' : 'circuito_fav';
+    const clave = b.dataset.fav === 'piloto' ? 'piloto_fav'
+      : b.dataset.fav === 'escuderia' ? 'escuderia_fav'
+      : 'circuito_fav';
     b.classList.toggle('on', f[clave] === b.dataset.id);
     b.textContent = f[clave] === b.dataset.id ? '★' : '☆';
   });
 }
 
 const observadorFav = new MutationObserver(() => {
-  if (true) return; // favoritos desactivados
+  if (false) return; // favoritos desactivados
   document.querySelectorAll('#drvGrid .dcard[data-drv]').forEach(card => {
     if (card.querySelector('[data-fav]')) return;
     const id = card.dataset.drv;
@@ -2559,7 +2574,7 @@ const observadorFav = new MutationObserver(() => {
   });
   tarjetasFavRefrescar();
 });
-['drvGrid', 'circGrid'].forEach(id => {
+['drvGrid', 'circGrid', 'teamGrid'].forEach(id => {
   const el = document.getElementById(id);
   if (el) observadorFav.observe(el, { childList: true });
 });
@@ -2576,4 +2591,118 @@ document.head.appendChild(estiloFav);
 
   engancharContenedor('calGrid', () => { addTracksToCalendar(); marcarCarreraEnCurso(); });
   engancharContenedor('upList', () => { addTracksToUpcoming(); marcarCarreraEnCurso(); });
+
+  /* ==========================================================
+   RECUADRO DE FAVORITOS (vista previa)
+   MOSTRAR_RECUADRO: poné false para ocultarlo a todos
+   ========================================================== */
+const MOSTRAR_RECUADRO = true;
+
+function puntosDePiloto(id) {
+  const d = (LIVE().drivers || []).find(x => x.id === id);
+  return d ? d.basePts : null;
+}
+
+function puntosDeEscuderia(id) {
+  const t = (LIVE().teams || []).find(x => x.id === id);
+  return t ? t.pts : null;
+}
+
+function renderRecuadroFav(user) {
+  let box = document.getElementById('recuadroFav');
+  if (!user || !MOSTRAR_RECUADRO) {
+    if (box) box.remove();
+    return;
+  }
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'recuadroFav';
+    box.style.cssText = 'position:fixed;right:16px;bottom:80px;z-index:50;background:rgba(18,18,28,.92);' +
+      'border:1px solid rgba(225,6,0,.45);border-radius:14px;padding:10px 14px;font-size:13px;' +
+      'color:#f4f4f7;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer';
+    box.title = 'Ver estadísticas';
+    box.addEventListener('click', () => abrirFavoritos(favLocal()));
+    document.body.appendChild(box);
+  }
+  const f = favLocal();
+  const pilotoPts = f.piloto_fav ? puntosDePiloto(f.piloto_fav) : null;
+  const teamPts = f.escuderia_fav ? puntosDeEscuderia(f.escuderia_fav) : null;
+  box.innerHTML = `
+    <div style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff8a80;font-size:11px;margin-bottom:6px">
+      Mis favoritos
+    </div>
+    <div>🏎️ ${esc(f.piloto_fav || '—')}${pilotoPts != null ? ' · <b>' + pilotoPts + ' pts</b>' : ''}</div>
+    <div>🛡️ ${esc(f.escuderia_fav || '—')}${teamPts != null ? ' · <b>' + teamPts + ' pts</b>' : ''}</div>`;
+}
+
+async function abrirFavoritos(f) {
+  const cuerpo = $('#mBody');
+  const modal = $('#modal');
+  if (!cuerpo || !modal) return;
+
+  const piloto = f.piloto_fav
+    ? (LIVE().drivers || []).find(d => d.id === f.piloto_fav)
+    : null;
+  const escuderia = f.escuderia_fav
+    ? (LIVE().teams || []).find(t => t.id === f.escuderia_fav)
+    : null;
+  const circuito = f.circuito_fav
+    ? (getRaces() || []).find(r => r.circuitId === f.circuito_fav)
+    : null;
+  const proximaCarreraCircuito = f.circuito_fav
+    ? getRaces().find(r => r.circuitId === f.circuito_fav && !r.done)
+    : null;
+  const recordCircuito = null;
+
+  const dato = v => (v != null ? v : '—');
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  let st = null;
+  if (piloto) {
+    cuerpo.innerHTML = '<p class="muted" style="font-size:14px">Cargando estadísticas…</p>';
+    try { st = await careerStats(piloto.id); } catch (e) { st = null; }
+  }
+
+  const escTeamPts = escuderia ? escuderia.pts : null;
+  const escNombre = escuderia ? escuderia.name : (f.escuderia_fav || '—');
+
+  cuerpo.innerHTML = `
+    <span class="eyebrow">Mis favoritos</span>
+    <h3 class="display m-title">${esc(piloto ? piloto.name : 'Sin piloto')}</h3>
+    <div class="box">
+      <h4>🏎️ Piloto</h4>
+      <div class="line"><span>Puntos temporada 2026</span><strong>${dato(piloto ? piloto.basePts : null)}</strong></div>
+      <div class="line"><span>Carreras disputadas</span><strong>${dato(st && st.starts)}</strong></div>
+      <div class="line"><span>Puntos en su carrera</span><strong>${dato(st && Math.round(st.pts))}</strong></div>
+      <div class="line"><span>Victorias</span><strong>${dato(st && st.wins)}</strong></div>
+      <div class="line"><span>Podios</span><strong>${dato(st && st.podiums)}</strong></div>
+      <div class="line"><span>Poles</span><strong>${dato(st && st.poles)}</strong></div>
+    </div>
+    <div class="box" style="margin-top:18px">
+      <h4>🛡️ Escudería</h4>
+      <div class="line"><span>Nombre</span><strong>${esc(escNombre)}</strong></div>
+      <div class="line"><span>Puntos temporada 2026</span><strong>${dato(escTeamPts)}</strong></div>
+    </div>
+    <div class="box" style="margin-top:18px">
+      <h4>🏁 Circuito</h4>
+      <div class="line"><span>Nombre</span><strong>${esc(circuito ? circuito.name : (f.circuito_fav || '—'))}</strong></div>
+      <div class="line"><span>Próxima carrera</span><strong>${esc(proximaCarreraCircuito ? proximaCarreraCircuito.name : '—')}</strong></div>
+      <div class="line"><span>Vueltas récord</span><strong>${esc(recordCircuito || '—')}</strong></div>
+    </div>`;
+}
+
+supa.auth.getUser().then(({ data: { user } }) => renderRecuadroFav(user));
+supa.auth.onAuthStateChange((evento, session) => renderRecuadroFav(session?.user ?? null));
+function agregarEstrellasFav() {
+  document.querySelectorAll('#teamGrid .dcard').forEach(card => {
+    if (card.querySelector('[data-fav]')) return;
+    const nombre = card.dataset.teamName || (card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : '');
+    if (!nombre) return;
+    card.insertAdjacentHTML('beforeend',
+      `<button class="fav-btn" data-fav="escuderia" data-id="${esc(idEscuderia(nombre))}" aria-label="Favorito">☆</button>`);
+  });
+  tarjetasFavRefrescar();
+}
 })();
