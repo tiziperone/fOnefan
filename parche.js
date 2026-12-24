@@ -2544,6 +2544,7 @@ function tarjetasFavRefrescar() {
 }
 
 const observadorFav = new MutationObserver(() => {
+  if (true) return; // favoritos desactivados
   document.querySelectorAll('#drvGrid .dcard[data-drv]').forEach(card => {
     if (card.querySelector('[data-fav]')) return;
     const id = card.dataset.drv;
