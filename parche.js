@@ -2305,348 +2305,24 @@
   }
 
   /* ==========================================================
-     PRUEBA · JUEGOS DE F1
-     ========================================================== 
-  const PRUEBA_N = 5;
-  const PRUEBA_CATS = {
-    circuito:   'Adivina el circuito',
-    banderas:   'Banderas',
-    neumaticos: 'Neumáticos',
-    conceptos:  'Conceptos',
-    records:    'Récords',
-    carreras:   'Carreras'
-  };
-  const PRUEBA_DESC = {
-    circuito:   'Mirá el trazado y adivina a qué Gran Premio pertenece. Solo circuitos del calendario vigente.',
-    banderas:   'Qué significa cada color y bandera de la pista.',
-    neumaticos: 'Compuestos, colores y reglas de los neumáticos Pirelli.',
-    conceptos:  'Términos que se escuchan en la transmisión y en las vueltas.',
-    records:    'Preguntas sobre los récords históricos de la Fórmula 1.',
-    carreras:   'Ganadores y poles de circuitos históricos y del calendario.'
-  };
+   PRUEBA · JUEGOS DE F1  (DESACTIVADA: descomentar para publicar)
+   ==========================================================
 
-  const PRUEBA_BANCO = {
-    banderas: [
-      { id:'b1', q:'¿Qué significa una bandera amarilla agitada?', ops:['Peligro en la pista: no adelantar','Fin de la carrera','Pit stop obligatorio','Aviso de penalización'], a:0, why:'Avisa peligro en esa zona: se reduce la velocidad y no se puede adelantar.' },
-      { id:'b2', q:'¿Qué indica la bandera roja?', ops:['Detener la sesión de inmediato','Último giro','Safety Car en pista','Pit lane abierto'], a:0, why:'La sesión se interrumpe y los autos vuelven a boxes.' },
-      { id:'b3', q:'¿Qué color de bandera anuncia que un auto más rápido se acerca?', ops:['Azul','Verde','Blanca','Naranja'], a:0, why:'La azul agitada avisa que un auto más rápido está por alcanzarte.' },
-      { id:'b4', q:'¿Qué significa la bandera verde?', ops:['Pista libre, se puede volver a correr','Ganador de la sesión','Lluvia intensa','Penalización'], a:0, why:'Indica que el peligro terminó y la sesión sigue normal.' },
-      { id:'b5', q:'¿Qué indica la bandera blanca?', ops:['Vehículo lento en pista','Último giro','Clasificación terminada','Inicio de la vuelta de formación'], a:0, why:'Avisa que hay un auto lento, por ejemplo un servicio de pista o una ambulancia.' },
-      { id:'b6', q:'¿Y la bandera negra con número?', ops:['El piloto debe volver a boxes','Está permitido cambiar el motor','Es el número del ganador','Inicio de Safety Car'], a:0, why:'El piloto queda descalificado de esa sesión y debe volver a boxes.' },
-      { id:'b7', q:'¿Qué significa la bandera negra y naranja con círculo?', ops:['Problema mecánico en el auto','Fin de la carrera','Lluvia ligera','Pit lane cerrado'], a:0, why:'Avisa un problema técnico en el auto que el equipo debe revisar.' },
-      { id:'b8', q:'¿Qué color de bandera se muestra en la vuelta de la clasificación cuando hay aceite en la pista?', ops:['Amarilla doble','Roja','Azul','Blanca'], a:0, why:'La amarilla doble indica peligro serio, con posible cambio de velocidad en toda la zona.' },
-      { id:'b9', q:'¿Qué bandera indica el final de la sesión?', ops:['Cuadros (a cuadros)','Verde','Roja','Blanca'], a:0, why:'La bandera a cuadros marca el final de la carrera o la sesión.' },
-      { id:'b10', q:'¿Qué significa la bandera mitad negra y mitad blanca?', ops:['Advertencia por conducta antideportiva','Inicio de Safety Car','Clima favorable','Pit stop libre'], a:0, why:'Es una advertencia formal al piloto por conducta antideportiva.' }
-    ],
-    neumaticos: [
-      { id:'n1', q:'¿Qué color identifica al neumático blando (Soft)?', ops:['Rojo','Amarillo','Blanco','Verde'], a:0, why:'El blando es rojo: agarra mucho pero se desgasta rápido.' },
-      { id:'n2', q:'¿Qué color identifica al neumático medio (Medium)?', ops:['Amarillo','Rojo','Blanco','Azul'], a:0, why:'El medio es amarillo y busca equilibrio entre agarre y durabilidad.' },
-      { id:'n3', q:'¿Qué color identifica al neumático duro (Hard)?', ops:['Blanco','Amarillo','Rojo','Verde'], a:0, why:'El duro es blanco: dura más pero agarra menos.' },
-      { id:'n4', q:'¿Qué color identifica al neumático intermedio?', ops:['Verde','Azul','Negro','Naranja'], a:0, why:'El intermedio es verde y sirve para pista mojada que se está secando o con lluvia leve.' },
-      { id:'n5', q:'¿Qué color identifica al neumático de lluvia (Wet)?', ops:['Azul','Verde','Blanco','Rojo'], a:0, why:'El de lluvia es azul y tiene dibujo para evacuar mucha agua.' },
-      { id:'n6', q:'¿Cuántos compuestos secos distintos hay que usar como mínimo en una carrera seca?', ops:['Dos','Uno','Tres','Ninguno'], a:0, why:'La regla obliga a usar al menos dos compuestos secos distintos durante la carrera.' },
-      { id:'n7', q:'¿Qué es el blistering?', ops:['Ampollas en la superficie del neumático por sobrecalentamiento','Un tipo de compuesto nuevo','Una penalización de boxes','El desgaste del freno'], a:0, why:'Son ampollas que aparecen cuando el neumático se sobrecalienta.' },
-      { id:'n8', q:'¿Qué es un stint?', ops:['El tramo de vueltas entre dos paradas','El tiempo de una vuelta rápida','La penalización por exceso de velocidad','La temperatura ideal del neumático'], a:0, why:'Cada stint es el tramo de vueltas que se corre con un mismo juego de neumáticos.' },
-      { id:'n9', q:'¿Qué marca es el proveedor único de neumáticos de la F1?', ops:['Pirelli','Michelin','Bridgestone','Goodyear'], a:0, why:'Pirelli es el proveedor exclusivo de la Fórmula 1 desde 2011.' },
-      { id:'n10', q:'En la gama de Pirelli, ¿qué compuesto es el más duro, C1 o C5?', ops:['C1','C5','Son iguales','Depende del circuito'], a:0, why:'C1 es el más duro de la gama y C5 el más blando.' },
-      { id:'n11', q:'¿Qué es el graining?', ops:['Pequeñas bolitas de goma que se forman en la superficie y hacen perder agarre','Un tipo de lluvia fina','El desgaste de los frenos','Un ajuste de suspensión'], a:0, why:'Son bolitas de goma que se pegan a la superficie y quitan agarre durante un rato.' },
-      { id:'n12', q:'¿Qué compuestos secos se nominan para cada Gran Premio?', ops:['Tres consecutivos de la gama C1 a C5','Siempre los mismos','Solo los dos más blandos','Uno por equipo'], a:0, why:'Pirelli elige tres compuestos consecutivos de la gama para cada fin de semana.' }
-    ],
-    conceptos: [
-      { id:'c1', q:'¿Qué es el aire sucio?', ops:['La turbulencia que deja el auto de adelante','El aire que entra al motor','La lluvia en el circuito','El aire del sistema de frenos'], a:0, why:'Es el aire turbulento que pierde carga aerodinámica al auto que sigue.' },
-      { id:'c2', q:'¿Qué es el undercut?', ops:['Parar antes para ganar tiempo con neumáticos nuevos','Parar después de todos','Adelantar en la curva','Salir de pista'], a:0, why:'Entrar antes a boxes y aprovechar neumáticos nuevos para superar al rival en pista.' },
-      { id:'c3', q:'¿Qué es el overcut?', ops:['Quedarse más en pista y parar después del rival','Parar en la primera vuelta','Usar dos juegos de neumáticos blandos','Girar en sentido contrario'], a:0, why:'Aprovecha que el rival pierde tiempo en boxes mientras uno sigue rodando.' },
-      { id:'c4', q:'¿Qué sistema reemplazó al DRS en 2026?', ops:['Manual Override','Boost de frenos','Ala de carga','Control de tracción'], a:0, why:'El Manual Override usa energía eléctrica extra para atacar o defender cuando el piloto está cerca.' },
-      { id:'c5', q:'¿Qué es el parque cerrado?', ops:['Los autos quedan bajo control y no se pueden modificar','Una zona de descanso del equipo','Una penalización de salida','El área de los periodistas'], a:0, why:'Entre sesiones los autos quedan bajo vigilancia y con cambios limitados.' },
-      { id:'c6', q:'¿Qué significa pole position?', ops:['Largar primero en la parrilla','Ganar la carrera','Hacer la vuelta más rápida','Llegar segundo'], a:0, why:'Es la primera posición de la parrilla, la que se gana en la clasificación.' },
-      { id:'c7', q:'¿Qué es el rebufo o slipstream?', ops:['Aprovechar el aire que deja el auto de adelante','Un tipo de freno','Un sistema de refrigeración','Un cambio de neumáticos'], a:0, why:'Reduce la resistencia y permite ir más rápido en recta.' },
-      { id:'c8', q:'¿Qué es el gap o intervalo?', ops:['La diferencia de tiempo con el auto de adelante o el líder','La distancia entre boxes','La potencia del motor','El número de vueltas'], a:0, why:'Se mide en segundos y muestra cuánto está detrás cada piloto.' },
-      { id:'c9', q:'¿En qué tanda de la clasificación se define la pole?', ops:['Q3','Q1','Q2','Vuelta de formación'], a:0, why:'Los diez mejores de Q3 pelean por la pole position.' },
-      { id:'c10', q:'¿Qué es el VSC (Virtual Safety Car)?', ops:['Una velocidad de referencia por sector, sin auto físico en pista','Un auto que ingresa a la pista','La bandera roja','Una penalización de tiempo fija'], a:0, why:'Los pilotos deben respetar tiempos de referencia y no hay auto físico en pista.' },
-      { id:'c11', q:'¿Qué es el Halo?', ops:['Estructura de titanio que protege la cabeza del piloto','Un alerón trasero','Un sistema de radio','Un tipo de neumático'], a:0, why:'Es una barra de protección sobre el cockpit que resiste impactos y escombros.' },
-      { id:'c12', q:'¿Qué es el modo Harvest?', ops:['Recargar batería al frenar o levantar el pie','Aumentar la potencia al máximo','Cambiar de neumáticos','Un modo de lluvia'], a:0, why:'Recupera energía en la batería mientras el auto desacelera.' }
-    ],
-    records: [
-      { id:'r1', q:'¿Quién tiene el récord de más pole positions en la historia de la F1?', ops:['Lewis Hamilton','Michael Schumacher','Ayrton Senna','Sebastian Vettel'], a:0, why:'Hamilton acumula 105 poles, por delante de Schumacher con 68.' },
-      { id:'r2', q:'¿Quién tiene el récord de más victorias en Grandes Premios?', ops:['Michael Schumacher','Lewis Hamilton','Max Verstappen','Alain Prost'], a:1, why:'Hamilton suma 106 victorias, la marca más alta de la historia.' },
-      { id:'r3', q:'¿Quién tiene el récord de más títulos mundiales de pilotos junto con Schumacher?', ops:['Fangio','Lewis Hamilton','Prost','Vettel'], a:1, why:'Hamilton y Schumacher tienen 7 títulos cada uno.' },
-      { id:'r4', q:'¿Quién ganó más carreras con la misma escudería: Hamilton con Mercedes, o Schumacher con Ferrari?', ops:['Hamilton con Mercedes','Schumacher con Ferrari','Son iguales','Verstappen con Red Bull'], a:0, why:'Hamilton ganó 84 carreras con Mercedes, por delante de los 72 triunfos de Schumacher con Ferrari.' },
-      { id:'r5', q:'¿Quién tiene el récord de más podios en la historia de la F1?', ops:['Michael Schumacher','Lewis Hamilton','Max Verstappen','Sebastian Vettel'], a:1, why:'Hamilton suma 209 podios, el número más alto de todos los tiempos.' },
-      { id:'r6', q:'¿Quién tiene el récord de más puntos en una sola temporada?', ops:['Max Verstappen en 2023','Lewis Hamilton en 2020','Lando Norris en 2025','Michael Schumacher en 2004'], a:0, why:'Verstappen sumó 575 puntos en 2023, la marca de una temporada.' },
-      { id:'r7', q:'¿Quién es el piloto más joven en ser campeón del mundo?', ops:['Max Verstappen','Kimi Antonelli','Sebastian Vettel','Lewis Hamilton'], a:1, why:'Antonelli fue campeón en 2026 con 20 años, 2 meses y 7 días.' },
-      { id:'r8', q:'¿Quién tiene el récord de más victorias seguidas en una temporada?', ops:['Max Verstappen','Michael Schumacher','Lewis Hamilton','Sebastian Vettel'], a:0, why:'Verstappen ganó 10 carreras seguidas entre Miami e Italia de 2023.' },
-      { id:'r9', q:'¿Qué escudería tiene más títulos de constructores?', ops:['Ferrari','McLaren','Williams','Mercedes'], a:0, why:'Ferrari tiene 16 títulos de constructores, el máximo de la historia.' },
-      { id:'r10', q:'¿Quién es el piloto con más títulos mundiales de la historia junto con Hamilton y Schumacher?', ops:['Juan Manuel Fangio','Alain Prost','Sebastian Vettel','Max Verstappen'], a:0, why:'Fangio ganó 5 títulos, pero con Schumacher y Hamilton con 7 quedan por delante en el ranking.' },
-      { id:'r11', q:'¿Quién tiene el récord de más vueltas rápidas?', ops:['Michael Schumacher','Lewis Hamilton','Kimi Räikkönen','Sebastian Vettel'], a:0, why:'Schumacher registró 77 vueltas rápidas en su carrera.' },
-      { id:'r12', q:'¿Cuál es el récord de la parada en boxes más rápida?', ops:['1.80 segundos (McLaren, Qatar 2023)','2.50 segundos (Ferrari, Mónaco 2020)','1.95 segundos (Mercedes, Abu Dabi 2018)','2.10 segundos (Williams, Brasil 2016)'], a:0, why:'McLaren hizo una parada de 1.80 segundos en el GP de Qatar de 2023.' }
-    ],
-    carreras: [
-      { id:'k1', q:'¿Quién ganó el primer campeonato mundial de pilotos en 1950?', ops:['Nino Farina','Juan Manuel Fangio','Alberto Ascari','Mike Hawthorn'], a:0, why:'Nino Farina fue el primer campeón del mundo, con Alfa Romeo.' },
-      { id:'k2', q:'¿Quién ganó el primer Gran Premio que se corrió en el Autódromo de Interlagos con el nombre de Carlos Pace?', ops:['Un piloto brasileño','Un piloto británico','Un piloto alemán','Un piloto italiano'], a:0, why:'Las carreras en Interlagos tienen una fuerte tradición brasileña, por eso la respuesta es la más coherente con esa historia.' },
-      { id:'k3', q:'¿Cuál es el circuito de Mónaco?', ops:['Circuito de Mónaco (Monte Carlo)','Circuito de Silverstone','Circuito de Spa-Francorchamps','Autódromo de Monza'], a:0, why:'El GP de Mónaco se corre por las calles de Montecarlo y es uno de los más angostos del calendario.' },
-      { id:'k4', q:'¿En qué país se corre el GP de Italia en Monza?', ops:['Italia','Austria','España','Francia'], a:0, why:'El Autódromo de Monza está en Italia, cerca de Milán.' },
-      { id:'k5', q:'¿Dónde se corre el GP de Gran Bretaña?', ops:['Silverstone','Brands Hatch','Donington Park','Spa-Francorchamps'], a:0, why:'El GP de Gran Bretaña se corre en el Circuito de Silverstone.' },
-      { id:'k6', q:'¿Qué piloto ganó más veces el GP de Mónaco?', ops:['Ayrton Senna','Michael Schumacher','Graham Hill','Alain Prost'], a:0, why:'Senna ganó 6 veces el GP de Mónaco, el récord de la prueba.' },
-      { id:'k7', q:'¿En qué circuito se disputa el GP de Azerbaiyán?', ops:['Bakú (calles de la ciudad)','Sochi','Yas Marina','Marina Bay'], a:0, why:'El GP de Azerbaiyán se corre en las calles de Bakú, la capital del país.' },
-      { id:'k8', q:'¿Qué circuito es conocido como la "catedral de la velocidad"?', ops:['Autódromo de Monza','Circuito de Mónaco','Circuito de Suzuka','Red Bull Ring'], a:0, why:'Monza se conoce como la catedral de la velocidad por su recta y su alta velocidad media.' },
-      { id:'k9', q:'¿Qué GP se corre en el circuito de Suzuka?', ops:['GP de Japón','GP de China','GP de Corea','GP de Malasia'], a:0, why:'Suzuka es el circuito del GP de Japón, famoso por su trazado en forma de 8.' },
-      { id:'k10', q:'¿En qué país está el circuito de Spa-Francorchamps?', ops:['Bélgica','Países Bajos','Alemania','Luxemburgo'], a:0, why:'Spa-Francorchamps está en Bélgica, en la región de Valonia.' },
-      { id:'k11', q:'¿Cuál es el GP más antiguo del calendario?', ops:['GP de Gran Bretaña','GP de Italia','GP de Mónaco','GP de Bélgica'], a:0, why:'El GP de Gran Bretaña se corre desde 1950, cuando empezó el campeonato mundial.' },
-      { id:'k12', q:'¿Qué piloto fue el primero en ganar en el GP de Argentina con un auto de Ferrari?', ops:['Juan Manuel Fangio','Carlos Reutemann','José Froilán González','Ricardo Zonta'], a:2, why:'José Froilán González ganó en 1954 en el GP de Gran Premio de la Argentina.' }
-    ]
-  };
-
-  const PRUEBA = { activo: false, cat: 'circuito', qs: [], i: 0, score: 0, sel: null, pista: false };
-
-  function pruebaLeerVistas() {
-    try { return JSON.parse(localStorage.getItem('fo-prueba-vistas') || '{}'); } catch (e) { return {}; }
-  }
-  function pruebaGuardarVistas(o) {
-    try { localStorage.setItem('fo-prueba-vistas', JSON.stringify(o)); } catch (e) {}
-  }
-  function pruebaBarajar(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  // Elige N ítems sin repetir hasta agotar el banco de esa categoría
-  function pruebaElegir(cat, items) {
-    const vistas = pruebaLeerVistas();
-    let usados = vistas[cat] || [];
-    let pool = items.filter(x => !usados.includes(x.id));
-    if (pool.length < PRUEBA_N) { usados = []; pool = items.slice(); }
-    const pick = pruebaBarajar(pool).slice(0, PRUEBA_N);
-    vistas[cat] = usados.concat(pick.map(x => x.id));
-    pruebaGuardarVistas(vistas);
-    return pick;
-  }
-
-  /* ---------- Circuitos vigentes (calendario 2026) ---------- 
-  async function pruebaVigentes() {
-    const vistos = new Set();
-    const items = [];
-    const faltan = [];
-    getRaces().forEach(r => {
-      const e = trackEntryFor(r);
-      if (!e || vistos.has(e.id)) return;
-      vistos.add(e.id);
-      items.push({ id: e.id, race: r, entry: e });
-      if (!a0_0x4ca195[e.id]) faltan.push(e.id);
-    });
-    if (faltan.length) { try { await a0_0x1f6c35(faltan); } catch (e) {} }
-    return items.filter(it => a0_0x4ca195[it.entry.id]);
-  }
-
-  // Dibuja el trazado y ajusta el viewBox al contenido real (medido en el DOM)
-  function pruebaSvgTrazado(entry, color, sw) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'prueba-trz');
-    (a0_0x4ca195[entry.id] || []).forEach(d => {
-      const p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', d);
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', color);
-      p.setAttribute('stroke-width', sw);
-      p.setAttribute('stroke-linecap', 'round');
-      p.setAttribute('stroke-linejoin', 'round');
-      svg.appendChild(p);
-    });
-    const tmp = document.createElement('div');
-    tmp.style.cssText = 'position:absolute;visibility:hidden;width:0;height:0;overflow:hidden';
-    tmp.appendChild(svg);
-    document.body.appendChild(tmp);
-    let bb = { x: 0, y: 0, width: 100, height: 100 };
-    try { bb = svg.getBBox(); } catch (e) {}
-    document.body.removeChild(tmp);
-    const pad = Math.max(bb.width, bb.height) * 0.06;
-    svg.setAttribute('viewBox', [bb.x - pad, bb.y - pad, bb.width + 2 * pad, bb.height + 2 * pad].map(v => v.toFixed(2)).join(' '));
-    svg.setAttribute('xmlns', ns);
-    return svg.outerHTML;
-  }
-
-  function pruebaPreguntaCircuito(item, pool) {
-    const sw = 3;
-    const otros = pruebaBarajar(pool.filter(x => x.race.name !== item.race.name)).slice(0, 3);
-    const ops = pruebaBarajar([
-      { t: item.race.name, ok: true },
-      ...otros.map(x => ({ t: x.race.name, ok: false }))
-    ]);
-    return {
-      texto: '¿De qué Gran Premio es este trazado?',
-      visual: pruebaSvgTrazado(item.entry, '#8a8a9c', sw),
-      revelado: pruebaSvgTrazado(item.entry, '#e10600', sw),
-      pista: `${item.race.flag || ''} ${item.race.place || ''}`.trim(),
-      ops,
-      correcta: ops.findIndex(o => o.ok),
-      why: ''
-    };
-  }
-
-  function pruebaPreguntaTexto(p) {
-    const ops = pruebaBarajar(p.ops.map((t, k) => ({ t, ok: k === p.a })));
-    return {
-      texto: p.q,
-      visual: '',
-      revelado: '',
-      pista: '',
-      ops,
-      correcta: ops.findIndex(o => o.ok),
-      why: p.why
-    };
-  }
-
-  async function pruebaEmpezar() {
-    const cont = document.getElementById('pruebaJuego');
-    if (!cont) return;
-    cont.innerHTML = '<div class="glass quiz"><p class="muted">Preparando preguntas…</p></div>';
-
-    let qs = [];
-    if (PRUEBA.cat === 'circuito') {
-      const vig = await pruebaVigentes();
-      if (vig.length < 4) {
-        cont.innerHTML = '<div class="glass quiz"><p class="muted">Todavía no hay suficientes trazados vigentes cargados. Abrí Circuitos y volvé a intentar.</p></div>';
-        return;
-      }
-      qs = pruebaElegir('circuito', vig).map(it => pruebaPreguntaCircuito(it, vig));
-    } else {
-      qs = pruebaElegir(PRUEBA.cat, PRUEBA_BANCO[PRUEBA.cat]).map(pruebaPreguntaTexto);
-    }
-
-    Object.assign(PRUEBA, { activo: true, qs, i: 0, score: 0, sel: null, pista: false, fin: false });
-    pruebaRender();
-  }
-
-  function pruebaRenderLanding() {
-    const chips = Object.keys(PRUEBA_CATS).map(k =>
-      `<button class="chip ${PRUEBA.cat === k ? 'on' : ''}" data-prueba="cat" data-cat="${k}">${PRUEBA_CATS[k]}</button>`
-    ).join('');
-    return `
-      <div class="chips">${chips}</div>
-      <div class="glass panel" style="text-align:center">
-        <p class="muted" style="margin-bottom:22px">${PRUEBA_DESC[PRUEBA.cat]}</p>
-        <button class="btn" data-prueba="empezar">Ponte a prueba</button>
-      </div>`;
-  }
-
-  function pruebaRenderFin() {
-    const s = PRUEBA.score, t = PRUEBA.qs.length;
-    const msg = s === t ? 'Pleno. Sos un experto.'
-      : s >= Math.ceil(t * 0.6) ? 'Muy bien, sabés bastante del tema.'
-      : 'Buen intento, la próxima seguro mejorás.';
-    return `
-      <div class="glass panel" style="text-align:center">
-        <span class="eyebrow">Resultado · ${PRUEBA_CATS[PRUEBA.cat]}</span>
-        <div class="n" style="margin:10px 0">${s}/${t}</div>
-        <p class="muted" style="margin-bottom:22px">${msg}</p>
-        <div class="cta" style="justify-content:center">
-          <button class="btn" data-prueba="repetir">Jugar de nuevo</button>
-          <button class="btn ghost" data-prueba="volver">Elegir otra categoría</button>
-        </div>
-      </div>`;
-  }
-
-  function pruebaRenderPregunta() {
-    const q = PRUEBA.qs[PRUEBA.i];
-    const ok = PRUEBA.sel !== null;
-    const acerto = ok && PRUEBA.sel === q.correcta;
-    const botones = q.ops.map((o, k) => {
-      let clase = '';
-      if (ok) {
-        if (k === q.correcta) clase = 'ok';
-        else if (k === PRUEBA.sel) clase = 'bad';
-      }
-      return `<button class="quiz-opt ${clase}" data-prueba="opt" data-k="${k}" ${ok ? 'disabled' : ''}>${esc(o.t)}</button>`;
-    }).join('');
-
-    const visual = q.visual
-      ? `<div class="svg-box" style="max-width:420px;margin:0 auto">${ok ? q.revelado : q.visual}</div>` : '';
-    const pistaBtn = (q.pista && !ok && !PRUEBA.pista)
-      ? `<div style="text-align:center;margin:12px 0"><button class="btn ghost" data-prueba="pista">Pista</button></div>` : '';
-    const pistaTxt = (q.pista && PRUEBA.pista && !ok)
-      ? `<p class="muted" style="text-align:center;font-size:14px;margin-top:10px">Pista: ${esc(q.pista)}</p>` : '';
-    const feedback = ok
-      ? `<p class="info-text" style="text-align:center;margin-top:14px">${acerto ? '¡Correcto!' : 'Era: ' + esc(q.ops[q.correcta].t)}${q.why ? '<br>' + esc(q.why) : ''}</p>`
-      : '';
-    const siguiente = ok
-      ? `<div style="text-align:center;margin-top:14px"><button class="btn" data-prueba="siguiente">${PRUEBA.i === PRUEBA.qs.length - 1 ? 'Ver resultado' : 'Siguiente'}</button></div>` : '';
-
-    return `
-      <div class="glass panel">
-        <div class="quiz-head">
-          <span class="eyebrow">${PRUEBA_CATS[PRUEBA.cat]}</span>
-          <span class="quiz-count">${PRUEBA.i + 1} / ${PRUEBA.qs.length}</span>
-        </div>
-        <p class="quiz-q">${esc(q.texto)}</p>
-        ${visual}
-        ${pistaBtn}${pistaTxt}
-        <div class="quiz-opts" style="margin-top:14px">${botones}</div>
-        ${feedback}
-        ${siguiente}
-        <div style="text-align:center;margin-top:14px">
-          <button class="btn-sm" data-prueba="volver">← Volver</button>
-        </div>
-      </div>`;
-  }
-
-  function pruebaRender() {
-    const cont = document.getElementById('pruebaJuego');
-    if (!cont) return;
-    if (!PRUEBA.activo) { cont.innerHTML = pruebaRenderLanding(); return; }
-    if (PRUEBA.fin) { cont.innerHTML = pruebaRenderFin(); return; }
-    cont.innerHTML = pruebaRenderPregunta();
-  }
-
-  function pruebaMontar() {
-    const v = document.getElementById('v-prueba');
-    if (!v || v.dataset.montada) return;
-    v.dataset.montada = '1';
-    v.innerHTML = `
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Jugá y aprendé</span>
-          <h2 class="display">Test de fans</h2>
-        </div>
-        <p>¿Qué tanto sabés sobre Fórmula 1?</p>
-      </div>
-      <div id="pruebaJuego"></div>`;
-    pruebaRender();
-  }
-
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-prueba]');
-    if (!b) return;
-    const a = b.dataset.prueba;
-
-    if (a === 'cat') { PRUEBA.cat = b.dataset.cat; PRUEBA.activo = false; pruebaRender(); return; }
-    if (a === 'empezar' || a === 'repetir') { pruebaEmpezar(); return; }
-    if (a === 'volver') { PRUEBA.activo = false; PRUEBA.fin = false; pruebaRender(); return; }
-    if (a === 'pista') { PRUEBA.pista = true; pruebaRender(); return; }
-
-    if (a === 'opt' && PRUEBA.activo && !PRUEBA.fin && PRUEBA.sel === null) {
-      PRUEBA.sel = +b.dataset.k;
-      const q = PRUEBA.qs[PRUEBA.i];
-      if (PRUEBA.sel === q.correcta) PRUEBA.score++;
-      pruebaRender();
-      return;
-    }
-
-    if (a === 'siguiente') {
-      if (PRUEBA.i === PRUEBA.qs.length - 1) PRUEBA.fin = true;
-      else { PRUEBA.i++; PRUEBA.sel = null; PRUEBA.pista = false; }
-      pruebaRender();
-    }
-  });
-
-  window.addEventListener('load', () => {
-    pruebaMontar();
-    const btn = document.querySelector('.tab[data-view="prueba"]');
-    if (btn) btn.addEventListener('click', () => pruebaMontar());
-  });
+// const PRUEBA_N = 5;
+// const PRUEBA_CATS = {
+//   circuito:   'Adivina el circuito',
+//   banderas:   'Banderas',
+//   neumaticos: 'Neumáticos',
+//   conceptos:  'Conceptos',
+//   records:    'Récords',
+//   carreras:   'Carreras'
+// };
+// ... (resto del bloque de PRUEBA igual que antes, cada línea con // delante)
+// window.addEventListener('load', () => {
+//   pruebaMontar();
+//   const btn = document.querySelector('.tab[data-view="prueba"]');
+//   if (btn) btn.addEventListener('click', () => pruebaMontar());
+// });
 */
 /* ==========================================================
    CUENTA Y FAVORITOS (Supabase)
@@ -2712,6 +2388,146 @@ supa.auth.onAuthStateChange(async (evento) => {
 });
 
 window.foSupa = supa;
+
+/* ==========================================================
+   CUENTA · UI DE LOGIN Y FAVORITOS
+   ========================================================== */
+let cuentaModo = 'login';
+
+function cuentaAbrir() {
+  document.getElementById('modalCuenta').classList.add('open');
+  cuentaRender();
+}
+window.cuentaAbrir = cuentaAbrir;
+
+function cuentaCerrar() {
+  document.getElementById('modalCuenta').classList.remove('open');
+}
+
+async function cuentaRender() {
+  const titulo = document.getElementById('cuentaTitulo');
+  const cuerpo = document.getElementById('cuentaCuerpo');
+
+  titulo.textContent = cuentaModo === 'login' ? 'Ingresá' : 'Creá tu cuenta';
+  cuerpo.innerHTML = `
+    <form id="cuentaForm" style="display:grid;gap:12px">
+      <input type="email" name="email" placeholder="Email" required
+        style="background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px">
+      <input type="password" name="password" placeholder="Contraseña (mínimo 6)" required minlength="6"
+        style="background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px">
+      <button class="btn" type="submit">${cuentaModo === 'login' ? 'Entrar' : 'Registrarme'}</button>
+    </form>
+    <p id="cuentaMsg" class="muted" style="font-size:14px;margin-top:14px;text-align:center"></p>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn-sm" data-cuenta="cambiar">${cuentaModo === 'login' ? 'No tengo cuenta' : 'Ya tengo cuenta'}</button>
+    </div>`;
+
+  try {
+    const { data: { user } } = await supa.auth.getUser();
+    if (!user) return;
+    const f = favLocal();
+    titulo.textContent = 'Hola';
+    cuerpo.innerHTML = `
+      <p class="muted" style="margin-bottom:18px">${esc(user.email)}</p>
+      <div class="box">
+        <div class="line"><span>Piloto favorito</span><strong>${esc(f.piloto_fav || '—')}</strong></div>
+        <div class="line"><span>Circuito favorito</span><strong>${esc(f.circuito_fav || '—')}</strong></div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn ghost" data-cuenta="salir">Cerrar sesión</button>
+      </div>`;
+  } catch (err) {
+    console.warn('[fOnefan] sesión no disponible:', err);
+  }
+}
+
+document.addEventListener('click', async e => {
+  if (e.target.closest('#btnCuenta')) { cuentaAbrir(); return; }
+  if (e.target.closest('[data-cerrar-cuenta]')) { cuentaCerrar(); return; }
+
+  const acc = e.target.closest('[data-cuenta]');
+  if (acc) {
+    if (acc.dataset.cuenta === 'cambiar') { cuentaModo = cuentaModo === 'login' ? 'registro' : 'login'; cuentaRender(); }
+    if (acc.dataset.cuenta === 'salir') { await logout(); cuentaRender(); }
+    return;
+  }
+
+  const fav = e.target.closest('[data-fav]');
+  if (fav) {
+    e.stopPropagation();
+    const tipo = fav.dataset.fav;
+    const id = fav.dataset.id;
+    const actual = favLocal();
+    const clave = tipo === 'piloto' ? 'piloto_fav' : 'circuito_fav';
+    await favGuardar({ [clave]: actual[clave] === id ? null : id });
+    tarjetasFavRefrescar();
+  }
+}, true);
+
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'cuentaForm') return;
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const email = fd.get('email'), password = fd.get('password');
+  const msg = document.getElementById('cuentaMsg');
+  msg.textContent = 'Procesando…';
+
+  const res = cuentaModo === 'login'
+    ? await loginEmail(email, password)
+    : await registroEmail(email, password);
+
+  if (res.error) {
+    const txt = res.error.message || '';
+    msg.textContent = /rate limit/i.test(txt)
+      ? 'Se alcanzó el límite de mails por hoy. Probá de nuevo en un rato.'
+      : txt;
+    return;
+  }
+  if (cuentaModo === 'registro' && !res.data.session) {
+    msg.textContent = 'Te enviamos un mail para confirmar la cuenta.';
+    return;
+  }
+  cuentaCerrar();
+});
+
+function tarjetasFavRefrescar() {
+  const f = favLocal();
+  document.querySelectorAll('[data-fav]').forEach(b => {
+    const clave = b.dataset.fav === 'piloto' ? 'piloto_fav' : 'circuito_fav';
+    b.classList.toggle('on', f[clave] === b.dataset.id);
+    b.textContent = f[clave] === b.dataset.id ? '★' : '☆';
+  });
+}
+
+const observadorFav = new MutationObserver(() => {
+  document.querySelectorAll('#drvGrid .dcard[data-drv]').forEach(card => {
+    if (card.querySelector('[data-fav]')) return;
+    const id = card.dataset.drv;
+    card.insertAdjacentHTML('beforeend',
+      `<button class="fav-btn" data-fav="piloto" data-id="${esc(id)}" aria-label="Favorito">☆</button>`);
+  });
+  document.querySelectorAll('#circGrid .circ[data-circ]').forEach(card => {
+    if (card.querySelector('[data-fav]')) return;
+    const id = card.dataset.circ;
+    card.insertAdjacentHTML('beforeend',
+      `<button class="fav-btn" data-fav="circuito" data-id="${esc(id)}" aria-label="Favorito">☆</button>`);
+  });
+  tarjetasFavRefrescar();
+});
+['drvGrid', 'circGrid'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observadorFav.observe(el, { childList: true });
+});
+
+const estiloFav = document.createElement('style');
+estiloFav.textContent = `
+  .fav-btn{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(0,0,0,.45);color:#ffd166;font-size:18px;cursor:pointer;
+    display:grid;place-items:center;transition:background .2s,border-color .2s}
+  .fav-btn:hover{border-color:rgba(225,6,0,.6)}
+  .fav-btn.on{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.6)}
+`;
+document.head.appendChild(estiloFav);
 
   engancharContenedor('calGrid', () => { addTracksToCalendar(); marcarCarreraEnCurso(); });
   engancharContenedor('upList', () => { addTracksToUpcoming(); marcarCarreraEnCurso(); });

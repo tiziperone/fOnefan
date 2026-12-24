@@ -364,6 +364,7 @@ img{max-width:100%}
       <button class="tab" data-view="records">Récords</button>
       <button class="tab" data-view="info">Info</button>
       <!-- <button class="tab" data-view="prueba">?</button> -->
+       <button class="tab" id="btnCuenta">Ingresar</button>
     </div>
   </nav>
 </header>
@@ -736,6 +737,15 @@ img{max-width:100%}
   <section class="view" id="v-info"></section>
   <section class="view" id="v-prueba"></section>
 </main>
+
+<div class="modal" id="modalCuenta" role="dialog" aria-modal="true">
+  <div class="glass panel-m" style="max-width:420px">
+    <button class="x" data-cerrar-cuenta aria-label="Cerrar">✕</button>
+    <span class="eyebrow">Tu cuenta</span>
+    <h3 class="display m-title" id="cuentaTitulo">Ingresá</h3>
+    <div id="cuentaCuerpo"></div>
+  </div>
+</div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="glass panel-m">
