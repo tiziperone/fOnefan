@@ -389,6 +389,7 @@ img{max-width:100%}
         </div>
       </div>
       <div class="hero-r">
+        <div class="fdc-v0">
         <span class="pill" id="heroPill">Próximo Gran Premio</span>
         <h3 class="display nextName" id="nextName">—</h3>
         <p class="lead" id="nextDate"></p>
@@ -399,7 +400,8 @@ img{max-width:100%}
           <div class="cd"><b id="cdM">00</b><span>Min</span></div>
           <div class="cd"><b id="cdS">00</b><span>Seg</span></div>
         </div>
-
+        </div>
+        <div id="fdCarrusel" hidden></div>
         <div class="live-box" id="liveBox" hidden>
           <span class="live-tag"><i></i><span id="lvTag">EN VIVO</span></span>
           <b class="lv-lap" id="lvLap">—</b>
@@ -2003,6 +2005,8 @@ window.addEventListener('load', function () {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="parche.js?v=20261128_12"></script>
+<script src="voto-piloto-dia.js?v=1"></script>
+<script src="carrusel-home.js?v=1"></script>
 <script>
 /* Menú móvil */
 (function () {
