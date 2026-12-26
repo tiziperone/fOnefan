@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const MOSTRAR = true;  // true para mostrar el carrusel en la portada, false para ocultarlo
+  const MOSTRAR = false;  // true para mostrar el carrusel en la portada, false para ocultarlo
   if (!MOSTRAR) return;
 
   const OF1 = 'https://api.openf1.org/v1/';
