@@ -1,5 +1,5 @@
 /* carrusel-home.js · carrusel dentro de la tarjeta de bienvenida.
-   Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana actual.
+Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana actual.
    Vista 3: votación del piloto del día y podios al terminar la carrera. */
 (function () {
   'use strict';
