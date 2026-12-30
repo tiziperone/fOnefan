@@ -1189,6 +1189,32 @@ async function a0_0x510c39() {
 function a0_0x281961() {
   const _0xfdc274 = a0_0x5cc2ed;
   // Circuito de cada fecha 2027 (id de la lista a0_0xcaf996, que tiene trazado y coordenadas)
+  const SESS_2027 = {
+    bahrain: [['Práctica Libre 1','2027-03-12T08:30:00-03:00'],['Clasificación Sprint','2027-03-12T12:30:00-03:00'],['Carrera Sprint','2027-03-13T09:00:00-03:00'],['Clasificación','2027-03-13T13:00:00-03:00'],['Carrera','2027-03-14T12:00:00-03:00']],
+    saudi: [['Práctica Libre 1','2027-03-19T11:30:00-03:00'],['Práctica Libre 2','2027-03-19T15:00:00-03:00'],['Práctica Libre 3','2027-03-20T11:30:00-03:00'],['Clasificación','2027-03-20T15:00:00-03:00'],['Carrera','2027-03-21T15:00:00-03:00']],
+    australia: [['Práctica Libre 1','2027-04-01T22:30:00-03:00'],['Clasificación Sprint','2027-04-02T02:30:00-03:00'],['Carrera Sprint','2027-04-02T22:00:00-03:00'],['Clasificación','2027-04-03T02:00:00-03:00'],['Carrera','2027-04-04T02:00:00-03:00']],
+    japon: [['Práctica Libre 1','2027-04-08T23:30:00-03:00'],['Clasificación Sprint','2027-04-09T03:30:00-03:00'],['Carrera Sprint','2027-04-09T23:00:00-03:00'],['Clasificación','2027-04-10T03:00:00-03:00'],['Carrera','2027-04-11T03:00:00-03:00']],
+    china: [['Práctica Libre 1','2027-04-16T00:30:00-03:00'],['Práctica Libre 2','2027-04-16T04:00:00-03:00'],['Práctica Libre 3','2027-04-17T00:30:00-03:00'],['Clasificación','2027-04-17T04:00:00-03:00'],['Carrera','2027-04-18T04:00:00-03:00']],
+    miami: [['Práctica Libre 1','2027-04-30T13:30:00-03:00'],['Práctica Libre 2','2027-04-30T17:00:00-03:00'],['Práctica Libre 3','2027-05-01T13:30:00-03:00'],['Clasificación','2027-05-01T17:00:00-03:00'],['Carrera','2027-05-02T17:00:00-03:00']],
+    canada: [['Práctica Libre 1','2027-05-21T13:30:00-03:00'],['Clasificación Sprint','2027-05-21T17:30:00-03:00'],['Carrera Sprint','2027-05-22T13:00:00-03:00'],['Clasificación','2027-05-22T17:00:00-03:00'],['Carrera','2027-05-23T16:00:00-03:00']],
+    monaco: [['Práctica Libre 1','2027-06-04T07:30:00-03:00'],['Clasificación Sprint','2027-06-04T11:30:00-03:00'],['Carrera Sprint','2027-06-05T07:00:00-03:00'],['Clasificación','2027-06-05T11:00:00-03:00'],['Carrera','2027-06-06T10:00:00-03:00']],
+    portugal: [['Práctica Libre 1','2027-06-18T08:30:00-03:00'],['Práctica Libre 2','2027-06-18T12:00:00-03:00'],['Práctica Libre 3','2027-06-19T08:30:00-03:00'],['Clasificación','2027-06-19T12:00:00-03:00'],['Carrera','2027-06-20T11:00:00-03:00']],
+    silverstone: [['Práctica Libre 1','2027-07-02T08:30:00-03:00'],['Clasificación Sprint','2027-07-02T12:30:00-03:00'],['Carrera Sprint','2027-07-03T08:00:00-03:00'],['Clasificación','2027-07-03T12:00:00-03:00'],['Carrera','2027-07-04T11:00:00-03:00']],
+    austria: [['Práctica Libre 1','2027-07-09T07:30:00-03:00'],['Práctica Libre 2','2027-07-09T11:00:00-03:00'],['Práctica Libre 3','2027-07-10T07:30:00-03:00'],['Clasificación','2027-07-10T11:00:00-03:00'],['Carrera','2027-07-11T10:00:00-03:00']],
+    belgica: [['Práctica Libre 1','2027-07-23T07:30:00-03:00'],['Práctica Libre 2','2027-07-23T11:00:00-03:00'],['Práctica Libre 3','2027-07-24T07:30:00-03:00'],['Clasificación','2027-07-24T11:00:00-03:00'],['Carrera','2027-07-25T10:00:00-03:00']],
+    hungria: [['Práctica Libre 1','2027-07-30T07:30:00-03:00'],['Práctica Libre 2','2027-07-30T11:00:00-03:00'],['Práctica Libre 3','2027-07-31T07:30:00-03:00'],['Clasificación','2027-07-31T11:00:00-03:00'],['Carrera','2027-08-01T10:00:00-03:00']],
+    monza: [['Práctica Libre 1','2027-09-03T07:30:00-03:00'],['Clasificación Sprint','2027-09-03T11:30:00-03:00'],['Carrera Sprint','2027-09-04T07:00:00-03:00'],['Clasificación','2027-09-04T11:00:00-03:00'],['Carrera','2027-09-05T10:00:00-03:00']],
+    madrid: [['Práctica Libre 1','2027-09-10T07:30:00-03:00'],['Práctica Libre 2','2027-09-10T11:00:00-03:00'],['Práctica Libre 3','2027-09-11T07:30:00-03:00'],['Clasificación','2027-09-11T11:00:00-03:00'],['Carrera','2027-09-12T10:00:00-03:00']],
+    azerbaiyan: [['Práctica Libre 1','2027-09-24T05:30:00-03:00'],['Práctica Libre 2','2027-09-24T09:00:00-03:00'],['Práctica Libre 3','2027-09-25T05:30:00-03:00'],['Clasificación','2027-09-25T09:00:00-03:00'],['Carrera','2027-09-26T08:00:00-03:00']],
+    turquia: [['Práctica Libre 1','2027-10-01T06:30:00-03:00'],['Práctica Libre 2','2027-10-01T10:00:00-03:00'],['Práctica Libre 3','2027-10-02T06:30:00-03:00'],['Clasificación','2027-10-02T10:00:00-03:00'],['Carrera','2027-10-03T09:00:00-03:00']],
+    singapur: [['Práctica Libre 1','2027-10-08T06:30:00-03:00'],['Práctica Libre 2','2027-10-08T10:00:00-03:00'],['Práctica Libre 3','2027-10-09T06:30:00-03:00'],['Clasificación','2027-10-09T10:00:00-03:00'],['Carrera','2027-10-10T09:00:00-03:00']],
+    usa: [['Práctica Libre 1','2027-10-22T14:30:00-03:00'],['Práctica Libre 2','2027-10-22T18:00:00-03:00'],['Práctica Libre 3','2027-10-23T14:30:00-03:00'],['Clasificación','2027-10-23T18:00:00-03:00'],['Carrera','2027-10-24T17:00:00-03:00']],
+    mexico: [['Práctica Libre 1','2027-10-29T14:30:00-03:00'],['Práctica Libre 2','2027-10-29T18:00:00-03:00'],['Práctica Libre 3','2027-10-30T14:30:00-03:00'],['Clasificación','2027-10-30T18:00:00-03:00'],['Carrera','2027-10-31T17:00:00-03:00']],
+    brasil: [['Práctica Libre 1','2027-11-05T11:30:00-03:00'],['Clasificación Sprint','2027-11-05T15:30:00-03:00'],['Carrera Sprint','2027-11-06T11:00:00-03:00'],['Clasificación','2027-11-06T15:00:00-03:00'],['Carrera','2027-11-07T14:00:00-03:00']],
+    lasvegas: [['Práctica Libre 1','2027-11-18T21:30:00-03:00'],['Práctica Libre 2','2027-11-19T01:00:00-03:00'],['Práctica Libre 3','2027-11-19T21:30:00-03:00'],['Clasificación','2027-11-20T01:00:00-03:00'],['Carrera','2027-11-21T01:00:00-03:00']],
+    qatar: [['Práctica Libre 1','2027-12-03T10:30:00-03:00'],['Clasificación Sprint','2027-12-03T14:30:00-03:00'],['Carrera Sprint','2027-12-04T11:00:00-03:00'],['Clasificación','2027-12-04T15:00:00-03:00'],['Carrera','2027-12-05T13:00:00-03:00']],
+    abudhabi: [['Práctica Libre 1','2027-12-10T06:30:00-03:00'],['Clasificación Sprint','2027-12-10T10:30:00-03:00'],['Carrera Sprint','2027-12-11T07:00:00-03:00'],['Clasificación','2027-12-11T11:00:00-03:00'],['Carrera','2027-12-12T10:00:00-03:00']]
+  };
   const CIRC_2027 = {
     bahrain: 'bahrain-1', saudi: 'jeddah-1', australia: 'melbourne-2', japon: 'suzuka-2',
     china: 'shanghai-1', miami: 'miami-1', canada: 'montreal-6', monaco: 'monaco-6',
@@ -1204,9 +1230,9 @@ function a0_0x281961() {
     'name': _0x4c3d61[_0xfdc274(0x5f5)],
     'dateLabel': _0x4c3d61[_0xfdc274(0x5b8)],
     'start': _0x4c3d61['start'],
-    'when': _0x4c3d61[_0xfdc274(0x376)] + _0xfdc274(0x38b),
-    'firstSessionWhen': _0x4c3d61[_0xfdc274(0x376)] + _0xfdc274(0x2d9),
-    'sprint': _0x4c3d61[_0xfdc274(0x459)],
+    'when': (SESS_2027[_0x4c3d61['id']] || []).filter(_s => _s[0] === 'Carrera')[0]?.[1] || (_0x4c3d61[_0xfdc274(0x376)] + _0xfdc274(0x38b)),
+    'firstSessionWhen': (SESS_2027[_0x4c3d61['id']] || [])[0]?.[1] || (_0x4c3d61[_0xfdc274(0x376)] + _0xfdc274(0x2d9)),
+    'sprint': (SESS_2027[_0x4c3d61['id']] || []).some(_s => _s[0] === 'Carrera Sprint'),
     'flag': _0x4c3d61[_0xfdc274(0x277)],
     'circuit': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).name || '',
     'circuitId': CIRC_2027[_0x4c3d61['id']] || null,
@@ -1216,7 +1242,7 @@ function a0_0x281961() {
     'lat': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).lat ?? null,
     'lon': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).lon ?? null,
     'place': '',
-    'sessions': [],
+    'sessions': (SESS_2027[_0x4c3d61['id']] || []).map(_s => ({ 'name': _s[0], 'when': _s[1], 'tbc': false })),
     'done': _0x4c3d61[_0xfdc274(0x19a)]
   })), a0_0x484245[_0xfdc274(0x1e0)] = DRIVERS[_0xfdc274(0x36e)](_0x56138e => !a0_0x1d40ce['has'](_0x56138e['id']))[_0xfdc274(0x5b0)](_0xf20429 => ({
     'id': _0xf20429['id'],
