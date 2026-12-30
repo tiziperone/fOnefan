@@ -1565,7 +1565,7 @@
     const ahora = Date.now();
     if (sesionesCache && ahora - sesionesCacheAt < SESIONES_TTL) return sesionesCache;
     try {
-      const datos = await of1('sessions?year=2026');
+      const datos = await of1('sessions?year=2027');
       sesionesCache = datos;
       sesionesCacheAt = ahora;
       return datos;
@@ -2086,6 +2086,18 @@
     watchHof();
     tick();
     setInterval(tick, 2500);
+    // Quita los avisos "requieren conexión a la API" al instante, sin esperar al próximo tick
+    let limpiezaPendiente = false;
+    new MutationObserver(() => {
+      if (limpiezaPendiente) return;
+      limpiezaPendiente = true;
+      requestAnimationFrame(() => {
+        limpiezaPendiente = false;
+        quitarMensajesAPI();
+        renderDrivers();
+        renderTeams();
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
     syncTop();
     supa.auth.getUser().then(({ data: { user } }) => actualizarBotonCuenta(user));
   });
