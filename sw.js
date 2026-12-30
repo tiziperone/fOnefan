@@ -1,6 +1,6 @@
 importScripts('OneSignalSDKWorker.js');
 
-const CACHE = 'fonefan-v10';
+const CACHE = 'fonefan-v11';
 
 /* Sin skipWaiting ni clients.claim: una versión nueva se aplica en la próxima visita,
    sin reemplazar la página mientras el usuario la está viendo. */

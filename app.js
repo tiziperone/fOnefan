@@ -3359,7 +3359,15 @@ function a0_0x3f7e81() {
   try {
     await a0_0x510c39(), a0_0x484245[_0x274511(0x192)] = _0x274511(0x461);
   } catch (_0x2ff51a) {
-    console[_0x274511(0x5ce)](_0x274511(0x33f), _0x2ff51a), a0_0x281961();
+    console[_0x274511(0x5ce)](_0x274511(0x33f), _0x2ff51a);
+    // a0_0x510c39 ya cargó el calendario de la API antes de lanzar el error
+    // (falta la clasificación de pilotos). Lo conservamos: trae horarios y circuitos.
+    const _apiCal = a0_0x484245.calendar;
+    a0_0x281961(); // completa pilotos y escuderías desde data.js
+    if (_apiCal && _apiCal.length) {
+      a0_0x484245.calendar = _apiCal;
+      a0_0x484245[_0x274511(0x192)] = _0x274511(0x461);
+    }
   }
   a0_0x3f7e81();
   if (a0_0x484245['source'] === _0x274511(0x461)) a0_0x521c52(() => {
