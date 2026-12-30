@@ -1846,7 +1846,7 @@
           </div>
           <div class="num-detail" data-ns="none">Tocá un número para ver quién lo usa. Tocá un filtro para resaltar un grupo.</div>
           <div class="num-grid" data-f="all">${g.html}</div>
-          <p class="num-note">Datos de la temporada 2026. Los números de pilotos que se fueron hace poco pueden estar reservados.</p>
+          <p class="num-note">Datos de la temporada 2027. Los números de pilotos que se fueron hace poco pueden estar reservados.</p>
         </article>`;
     };
 
@@ -1873,20 +1873,20 @@
           t: 'El 1 es del campeón del mundo, del 2 al 99 se elige libremente y el 17 está retirado desde 2015 en homenaje a Jules Bianchi.' },
         { type: 'numsteps', title: 'Cómo se asigna un número', steps,
           t: steps.map(s => s[0] + '. ' + s[1]).join(' ') },
-        { type: 'numgrid', title: 'Mapa de números 2026',
+        { type: 'numgrid', title: 'Mapa de números 2027',
           t: 'Mapa del 1 al 99 con los números en uso, reservados, libres y el retirado. Tocá un número para ver quién lo usa.' },
         { type: 'numfaq', title: '¿Se puede elegir cualquier número?',
           t: 'Sí, se elige con libertad y no hace falta ningún motivo especial. Las reglas son pocas: de 2 a 99, no puede ser el 17, ningún otro piloto puede tenerlo ni tenerlo reservado, y el 1 queda para el campeón.' },
         { type: 'numfaq', title: '¿Qué pasa si el número que quiero ya está tomado?',
           t: 'Hay que elegir otro. Cada número pertenece a un solo piloto. Así le pasó a Charles Leclerc: quería el 7, que era de Kimi Räikkönen, y terminó eligiendo el 16.' },
         { type: 'numfaq', title: '¿Qué pasa con el número cuando un piloto se retira?',
-          t: 'Queda reservado a su nombre. Si pasan dos temporadas completas seguidas sin que corra, se libera y cualquier piloto puede elegirlo. Por eso, para elegir en 2026 no se podían usar números usados por última vez en 2024 o 2025.' },
+          t: 'Queda reservado a su nombre. Si pasan dos temporadas completas seguidas sin que corra, se libera y cualquier piloto puede elegirlo. Por eso, para elegir en 2027 no se podían usar números usados por última vez en 2025 o 2026.' },
         { type: 'numfaq', title: '¿Y si un piloto se va un tiempo y vuelve?',
           t: 'Si vuelve dentro de ese plazo, recupera su número. Alonso retomó el 14 en 2021 tras dos años fuera, y en 2026 Bottas volvió con el 77 y Pérez con el 11.' },
         { type: 'numfaq', title: '¿Se puede cambiar de número?',
           t: 'En general no: el número es para toda la carrera. La excepción es el campeón, que puede correr con el 1. Verstappen es un caso especial: dejó el 33 y para 2026 eligió el 3, que lo tenía Ricciardo (piloto que se retiró en 2024), Ricciardo y la FIA dieron su visto bueno para permitirle usar el número.' },
         { type: 'numfaq', title: '¿Qué pasa con el número 1?',
-          t: 'Es para el campeón del mundo, y usarlo es opcional. Si lo usa, su número permanente queda reservado y lo recupera si ya no es campeón. En 2026 lo lleva Lando Norris, que deja el 4 en reserva.' },
+          t: 'Es para el campeón del mundo, y usarlo es opcional. Si lo usa, su número permanente queda reservado y lo recupera si ya no es campeón. En 2027 no lo lleva nadie ya que el campeon (Kimi Antonelli) decidio seguir usando su numero 14' },
         { type: 'numfaq', title: '¿Por qué no existe el 17?',
           t: 'Jules Bianchi corrió con el 17 y murió en 2015 por las heridas de un accidente en el GP de Japón 2014. La FIA retiró el número en su homenaje y desde entonces nadie puede usarlo.' },
         { type: 'numfaq', title: '¿Qué número lleva un piloto suplente?',
@@ -2685,7 +2685,7 @@ async function abrirFavoritos(f) {
     <h3 class="display m-title">${esc(piloto ? piloto.name : 'Sin piloto')}</h3>
     <div class="box">
       <h4>🏎️ Piloto</h4>
-      <div class="line"><span>Puntos temporada 2026</span><strong>${dato(piloto ? piloto.basePts : null)}</strong></div>
+      <div class="line"><span>Puntos temporada 2027</span><strong>${dato(piloto ? piloto.basePts : null)}</strong></div>
       <div class="line"><span>Carreras disputadas</span><strong>${dato(st && st.starts)}</strong></div>
       <div class="line"><span>Puntos en su carrera</span><strong>${dato(st && Math.round(st.pts))}</strong></div>
       <div class="line"><span>Victorias</span><strong>${dato(st && st.wins)}</strong></div>
@@ -2695,7 +2695,7 @@ async function abrirFavoritos(f) {
     <div class="box" style="margin-top:18px">
       <h4>🛡️ Escudería</h4>
       <div class="line"><span>Nombre</span><strong>${esc(escNombre)}</strong></div>
-      <div class="line"><span>Puntos temporada 2026</span><strong>${dato(escTeamPts)}</strong></div>
+      <div class="line"><span>Puntos temporada 2027</span><strong>${dato(escTeamPts)}</strong></div>
     </div>
     <div class="box" style="margin-top:18px">
       <h4>🏁 Circuito</h4>

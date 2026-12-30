@@ -4,7 +4,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
 (function () {
   'use strict';
 
-  const MOSTRAR = false;  // true para mostrar el carrusel en la portada, false para ocultarlo
+  const MOSTRAR = true;  // true para mostrar el carrusel en la portada, false para ocultarlo
   if (!MOSTRAR) return;
 
   const OF1 = 'https://api.openf1.org/v1/';

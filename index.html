@@ -374,9 +374,9 @@ img{max-width:100%}
   <!--INICIO-->
   <section class="view active" id="v-home">
     <div class="glass hero">
-      <div class="hero-ghost">2026</div>
+      <div class="hero-ghost">2027</div>
       <div class="hero-l">
-        <span class="eyebrow">Temporada 2026 · Fórmula 1</span>
+        <span class="eyebrow">Temporada 2027 · Fórmula 1</span>
         <h1 class="display"><span class="grad-word"><span class="gw" style="--i:0">Bienvenido</span><br><span class="gw" style="--i:1">al</span> <span class="gw" style="--i:2">gran</span> <span class="gw" style="--i:3">show</span></span></h1>
         <p class="lead">Calendario, circuitos, pilotos y escuderías en un solo lugar. Todo lo que necesitas para seguir cada vuelta.</p>
         <div class="cta">
@@ -425,7 +425,7 @@ img{max-width:100%}
   <!-- CALENDARIO -->
   <section class="view" id="v-calendar">
     <div class="sec-head">
-      <div><span class="eyebrow">Temporada 2026</span><h2 class="display">Calendario</h2></div>
+      <div><span class="eyebrow">Temporada 2027</span><h2 class="display">Calendario</h2></div>
     </div>
     <div class="chips">
       <button class="chip on" data-f="upcoming">Próximas</button>
@@ -493,7 +493,7 @@ img{max-width:100%}
   <!-- MONOPLAZA -->
   <section class="view" id="v-monoplaza">
     <div class="sec-head" style="margin-bottom: 16px;">
-      <div><span class="eyebrow">Diseño 2026</span><h2 class="display">Monoplaza</h2></div>
+      <div><span class="eyebrow">Diseño</span><h2 class="display">Monoplaza</h2></div>
       <p>Explora el diseño del monoplaza y conoce las piezas y herramientas que lo hacen volar en la pista.</p>
     </div>
 
@@ -528,7 +528,7 @@ img{max-width:100%}
       </article>
       <article class="part-card">
         <h4>Suelo y difusor</h4>
-        <p>El fondo del monoplaza genera parte de la carga aerodinámica que pega el auto al asfalto. En 2026 el efecto suelo es menor que en temporadas anteriores, con un diseño más simple que reduce la pérdida de carga al seguir a otro auto. El difusor trasero ayuda a extraer el aire de la parte inferior.</p>
+        <p>El fondo del monoplaza genera parte de la carga aerodinámica que pega el auto al asfalto. Desde 2026 el efecto suelo es menor que en temporadas anteriores, con un diseño más simple que reduce la pérdida de carga al seguir a otro auto. El difusor trasero ayuda a extraer el aire de la parte inferior.</p>
       </article>
       <article class="part-card">
         <h4>Pontones y toma de aire</h4>
@@ -536,7 +536,7 @@ img{max-width:100%}
       </article>
       <article class="part-card">
         <h4>Alerón trasero activo</h4>
-        <p>En 2026 no hay DRS. El alerón trasero cambia entre el modo recta, con perfil más plano y menos resistencia para ganar velocidad punta, y el modo curva, con más carga para dar agarre en las esquinas.</p>
+        <p>Desde 2026 no hay DRS. El alerón trasero cambia entre el modo recta, con perfil más plano y menos resistencia para ganar velocidad punta, y el modo curva, con más carga para dar agarre en las esquinas.</p>
       </article>
       <article class="part-card">
         <h4>Unidad de potencia 50 / 50</h4>
@@ -1013,11 +1013,11 @@ if ('serviceWorker' in navigator) {
     </article>`;
 
   INFO_SECTIONS.unshift({
-    id: 'temporada2026', icon: '🆕', title: 'Temporada 2026',
+    id: 'temporada2026', icon: '🆕', title: 'Temporada 2027',
     intro: 'Qué cambió en la Fórmula 1 frente al reglamento de 2022 a 2025. Te contamos las diferencias más visibles, sin entrar en detalles técnicos.',
     items: [
       { type: 'compare',
-        cols: ['Qué cambió', 'Antes (2022 a 2025)', 'Ahora (2026)'],
+        cols: ['Qué cambió', 'Antes (2022 a 2025)', 'Ahora (2027)'],
         rows: [
           ['El motor', 'El motor de combustión hacía casi todo el trabajo. La electricidad era un apoyo.', 'La electricidad y la combustión tienen casi el mismo peso: un reparto cercano a 50 y 50.'],
           ['Una pieza eliminada', 'Existía una pieza extra que aprovechaba el calor de los gases del escape para cargar la batería.', 'Esa pieza desaparece. Ahora casi toda la energía eléctrica se recupera al frenar.'],
@@ -1180,16 +1180,16 @@ if ('serviceWorker' in navigator) {
     <article class="info-card glass motores-card">
       <h4>${escI(it.title)}</h4>
       <div class="motores-box">
-        <img src="Fotos/Motoristas.webp" alt="Motoristas de la temporada 2026" class="motores-img" loading="lazy">
+        <img src="Fotos/Motoristas.webp" alt="Motoristas de la temporada 2027" class="motores-img" loading="lazy">
       </div>
       <p class="info-text">${escI(it.t)}</p>
     </article>`;
 
   const sec = {
     id: 'motoristas', icon: '🔧', title: 'Motoristas',
-    intro: 'Los fabricantes de motor que alimentan a cada escudería en la temporada 2026.',
+    intro: 'Los fabricantes de motor que alimentan a cada escudería en la temporada 2027.',
     items: [
-      { type: 'motores', title: 'Motoristas 2026',
+      { type: 'motores', title: 'Motoristas 2027',
         t: 'Cada escudería corre con el motor de un fabricante distinto. Los equipos con motor propio o de fábrica (como Mercedes y Ferrari) comparten sus unidades con los equipos clientes.' }
     ]
   };
@@ -1232,7 +1232,7 @@ if ('serviceWorker' in navigator) {
 
   const OF1 = 'https://api.openf1.org/v1/';
   const JOL = 'https://api.jolpi.ca/ergast/f1/';
-  const SEASON = '2026';
+  const SEASON = '2027';
   const SEC = 1000, MIN = 60 * SEC, HR = 60 * MIN;
   const PTS_RACE = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
   const PTS_SPRINT = [8, 7, 6, 5, 4, 3, 2, 1];
@@ -1599,7 +1599,7 @@ if ('serviceWorker' in navigator) {
   };
 
   async function qualiTop(meeting) {
-    if (!sessions) sessions = await get('sessions?year=2026');
+    if (!sessions) sessions = await get('sessions?year=2027');
     const q = sessions.find(s => s.meeting_key === meeting && s.session_name === 'Qualifying');
     if (!q) return [];
     const res = await get('session_result?session_key=' + q.session_key);
@@ -1909,20 +1909,20 @@ if ('serviceWorker' in navigator) {
       : '<span class="muted">Sin datos.</span>';
 
     a0_0x4491d0(`
-      <span class="eyebrow">Escudería · Temporada 2026</span>
+      <span class="eyebrow">Escudería · Temporada 2027</span>
       <h3 class="display m-title">${esc(t.name)}</h3>
       <div class="tc-modal-logo">${logoHtml(t)}</div>
       <div class="m-grid">
-        <div class="stat"><span>Puntos 2026</span><strong>${t.pts != null ? t.pts : 0}</strong></div>
+        <div class="stat"><span>Puntos 2027</span><strong>${t.pts != null ? t.pts : 0}</strong></div>
         <div class="stat"><span>Posición</span><strong>${pos}º</strong></div>
         <div class="stat"><span>País</span><strong>${esc(ext.pais || ref.pais || '—')}</strong></div>
         <div class="stat"><span>Fundada</span><strong>${esc(fundada)}</strong></div>
         <div class="stat"><span>Sede</span><strong>${esc(ext.sede || ref.sede || '—')}</strong></div>
-        <div class="stat"><span>Motor 2026</span><strong>${esc(motor)}</strong></div>
+        <div class="stat"><span>Motor 2027</span><strong>${esc(motor)}</strong></div>
         <div class="stat"><span>Títulos de constructores</span><strong>${titulos}</strong></div>
         <div class="stat"><span>Nombres en la historia</span><strong>${nombres.length}</strong></div>
       </div>
-      <div class="box" style="margin-top:18px"><h4>🏎️ Pilotos 2026 y puntos</h4>${drvRows}</div>
+      <div class="box" style="margin-top:18px"><h4>🏎️ Pilotos 2027 y puntos</h4>${drvRows}</div>
       <div class="box" style="margin-top:18px">
         <h4>🕰️ Nombres a lo largo del tiempo</h4>
         <div class="tpills">${nombresHtml}</div>
