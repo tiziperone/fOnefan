@@ -1,5 +1,5 @@
 /* carrusel-home.js · carrusel dentro de la tarjeta de bienvenida.
-Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana actual.
+Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana vigente (el próximo, si ya terminó el actual).
    Vista 3: votación del piloto del día y podios al terminar la carrera. */
 (function () {
   'use strict';
@@ -10,6 +10,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
   const VOTO_ACTIVO = false; // false: el panel de votación queda oculto en el carrusel (se reactiva con true)
   const NUM_PANELES = VOTO_ACTIVO ? 3 : 2;
 
+  const TEMPORADA = 2027;          // temporada que muestra el carrusel
   const OF1 = 'https://api.openf1.org/v1/';
   const TZ = 'America/Argentina/Buenos_Aires';
   const DIA_MS = 86400e3;
@@ -48,8 +49,55 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
     return { ini, fin };
   }
 
-  async function cargarFinesDeSemana() {
-    const sesiones = await of1('sessions?year=' + new Date().getFullYear());
+  /* Fuente 1: el calendario de la app (horarios de la temporada cargada en app.js).
+     Se normalizan los nombres en español al formato de OpenF1 que usa el resto del carrusel. */
+  function nombreSesionLocal(n) {
+    const s = String(n || '').toLowerCase();
+    if (/pr[aá]ctica libre 1|pr[aá]ctica 1/.test(s)) return 'Practice 1';
+    if (/pr[aá]ctica libre 2|pr[aá]ctica 2/.test(s)) return 'Practice 2';
+    if (/pr[aá]ctica libre 3|pr[aá]ctica 3/.test(s)) return 'Practice 3';
+    if (/clasificaci[oó]n sprint/.test(s)) return 'Sprint Qualifying';
+    if (/sprint/.test(s)) return 'Sprint';
+    if (/clasificaci[oó]n/.test(s)) return 'Qualifying';
+    if (/^carrera$|^race$/.test(s)) return 'Race';
+    return n;
+  }
+
+  function fdsDesdeCalendario() {
+    const cal = (typeof a0_0x484245 !== 'undefined' && a0_0x484245.calendar) || [];
+    return cal
+      .filter(c => Array.isArray(c.sessions) && c.sessions.length)
+      .map(c => {
+        const sesiones = c.sessions
+          .map((s, i) => {
+            const ini = Date.parse(s.when);
+            if (isNaN(ini)) return null;
+            return {
+              session_key: c.id + '-' + i,
+              session_name: nombreSesionLocal(s.name),
+              date_start: new Date(ini).toISOString(),
+              date_end: new Date(ini + 2 * HORA_MS).toISOString(),
+              local: true
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
+        if (!sesiones.length) return null;
+        return {
+          meeting: String(c.id),
+          calId: c.id,
+          pais: c.country || c.name || '',
+          sesiones,
+          fin: Math.max(...sesiones.map(s => inicioFin(s).fin))
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => Date.parse(a.sesiones[0].date_start) - Date.parse(b.sesiones[0].date_start));
+  }
+
+  /* Fuente 2: OpenF1 para la temporada indicada */
+  async function fdsDesdeOpenF1() {
+    const sesiones = await of1('sessions?year=' + TEMPORADA);
     const grupos = {};
     sesiones.forEach(s => { (grupos[s.meeting_key] = grupos[s.meeting_key] || []).push(s); });
     return Object.keys(grupos).map(k => {
@@ -63,6 +111,14 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
     }).sort((a, b) => Date.parse(a.sesiones[0].date_start) - Date.parse(b.sesiones[0].date_start));
   }
 
+  // Prefiere el calendario de la app (tiene las sesiones futuras aunque OpenF1 aún no las publique)
+  async function cargarFinesDeSemana() {
+    for (let i = 0; i < 16 && !fdsDesdeCalendario().length; i++) await sleep(500);
+    const local = fdsDesdeCalendario();
+    if (local.length) return local;
+    return fdsDesdeOpenF1();
+  }
+
   // Fin de semana vigente: el primero cuya carrera todavía no terminó (+ el relevo de horas)
   function elegirFds(lista) {
     const ahora = Date.now();
@@ -74,7 +130,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
     return f || lista[lista.length - 1] || null;
   }
 
-   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   function fmtTiempo(v) {
     if (v == null || isNaN(v)) return '—';
@@ -141,6 +197,8 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
 
   function coordsFds(fds) {
     const cal = (typeof a0_0x484245 !== 'undefined' && a0_0x484245.calendar) || [];
+    const porId = cal.find(x => x.id === fds.calId && x.lat != null);
+    if (porId) return { lat: +porId.lat, lon: +porId.lon };
     const t0 = Date.parse(fds.sesiones[0].date_start);
     const r = cal.find(x => x.lat != null && (x.start || x.date) &&
       Math.abs(Date.parse(x.start || x.date) - t0) < 4 * DIA_MS);
@@ -255,7 +313,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
       </article>`;
   }
 
-    function panelSesiones(fds, clima) {
+  function panelSesiones(fds, clima) {
     const el = bloque(`
       <span class="eyebrow">Fin de semana · ${esc(fds.pais)}</span>
       <h3>Sesiones</h3>
@@ -267,6 +325,12 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
       if (Date.now() <= inicioFin(s).fin) return;
       const bloqueTop = el.querySelector(`[data-sk="${s.session_key}"] .fdc-top`);
       if (!bloqueTop) return;
+      // Sesiones del calendario local no tienen clave de OpenF1: no hay resultados que pedir
+      if (s.local) {
+        bloqueTop.classList.remove('muted');
+        bloqueTop.innerHTML = '<span class="muted">Resultados todavía no disponibles</span>';
+        return;
+      }
       cola = cola.then(() => top3(s).then(filas => {
         bloqueTop.classList.remove('muted');
         bloqueTop.innerHTML = filas.length
@@ -417,7 +481,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
     if (!cont || !v0) return;
     estilos();
     try { todas = await cargarFinesDeSemana(); }
-    catch (e) { console.warn('[carrusel] OpenF1:', e.message); return; }
+    catch (e) { console.warn('[carrusel] calendario:', e.message); return; }
     if (!todas.length) return;
 
     await montar();
