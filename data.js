@@ -1,4 +1,4 @@
-// DATOS DRIVERWIN · TEMPORADA 2026 
+// TEMPORADA 2027
 
 const PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const SPR = [8, 7, 6, 5, 4, 3, 2, 1];
