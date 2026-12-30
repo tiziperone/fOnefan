@@ -1188,6 +1188,16 @@ async function a0_0x510c39() {
 
 function a0_0x281961() {
   const _0xfdc274 = a0_0x5cc2ed;
+  // Circuito de cada fecha 2027 (id de la lista a0_0xcaf996, que tiene trazado y coordenadas)
+  const CIRC_2027 = {
+    bahrain: 'bahrain-1', saudi: 'jeddah-1', australia: 'melbourne-2', japon: 'suzuka-2',
+    china: 'shanghai-1', miami: 'miami-1', canada: 'montreal-6', monaco: 'monaco-6',
+    portugal: 'portimao-1', silverstone: 'silverstone-8', austria: 'spielberg-3',
+    belgica: 'spa-francorchamps-4', hungria: 'hungaroring-3', monza: 'monza-7',
+    madrid: 'madring-1', azerbaiyan: 'baku-1', turquia: 'istanbul-1', singapur: 'marina-bay-4',
+    usa: 'austin-1', mexico: 'mexico-city-3', brasil: 'interlagos-2', lasvegas: 'las-vegas-1',
+    qatar: 'lusail-1', abudhabi: 'yas-marina-2'
+  };
   a0_0x484245[_0xfdc274(0x484)] = CALENDAR[_0xfdc274(0x5b0)](_0x4c3d61 => ({
     'round': _0x4c3d61['r'],
     'id': _0x4c3d61['id'],
@@ -1198,13 +1208,13 @@ function a0_0x281961() {
     'firstSessionWhen': _0x4c3d61[_0xfdc274(0x376)] + _0xfdc274(0x2d9),
     'sprint': _0x4c3d61[_0xfdc274(0x459)],
     'flag': _0x4c3d61[_0xfdc274(0x277)],
-    'circuit': '',
-    'circuitId': null,
+    'circuit': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).name || '',
+    'circuitId': CIRC_2027[_0x4c3d61['id']] || null,
     'circuitUrl': null,
     'country': '',
     'locality': '',
-    'lat': null,
-    'lon': null,
+    'lat': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).lat ?? null,
+    'lon': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).lon ?? null,
     'place': '',
     'sessions': [],
     'done': _0x4c3d61[_0xfdc274(0x19a)]
@@ -2418,10 +2428,6 @@ async function a0_0x50272c() {
     _0x4bc67b = a0_0x3f0359(_0x4891e7(0x526));
   if (!_0x4bc67b) return;
   if (a0_0x4722c6[_0x4891e7(0x3b8)] === _0x4891e7(0x166)) {
-    if (a0_0x484245[_0x4891e7(0x192)] === _0x4891e7(0x1b3)) {
-      _0x4bc67b[_0x4891e7(0x5cd)] = _0x4891e7(0x331);
-      return;
-    }
     const _0x17e7c7 = new Set(),
       _0x4651e0 = a0_0x484245['calendar'][_0x4891e7(0x36e)](_0x47a732 => _0x47a732[_0x4891e7(0x42a)] && !_0x17e7c7[_0x4891e7(0x4f4)](_0x47a732[_0x4891e7(0x42a)]) && _0x17e7c7[_0x4891e7(0x48c)](_0x47a732[_0x4891e7(0x42a)]));
     _0x4bc67b['innerHTML'] = _0x4651e0[_0x4891e7(0x5b0)](_0xb4e8f9 => '\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22glass\x20circ\x22\x20data-circ=\x22' + a0_0x4046d8(_0xb4e8f9['circuitId']) + '\x22\x20data-src=\x22vig\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22eyebrow\x22>' + _0xb4e8f9[_0x4891e7(0x277)] + '\x20' + a0_0x4046d8(a0_0x5db6d2(_0xb4e8f9[_0x4891e7(0x1e4)])) + '</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<h3>' + a0_0x4046d8(_0xb4e8f9[_0x4891e7(0x220)]) + _0x4891e7(0x209) + a0_0x4046d8(_0xb4e8f9[_0x4891e7(0x42a)]) + _0x4891e7(0x3f9) + _0xb4e8f9[_0x4891e7(0x4a9)] + _0x4891e7(0x2ae) + a0_0x4046d8(_0xb4e8f9[_0x4891e7(0x507)]) + '</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22ficha\x22>Ver\x20ficha\x20<i>→</i></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20</div>')[_0x4891e7(0xe2)](''), a0_0x4d4387(_0x4651e0['map'](_0x25d4c0 => ({
