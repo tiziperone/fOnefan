@@ -27,11 +27,14 @@ async function iniciarVotoPiloto(sb, contenedor, carrera) {
         return 'cerrada';
     };
 
-    // ¿Ya votó este usuario?
+    // ¿Ya votó este usuario? Filtramos por user_id para no leer votos de otros usuarios
     let miVoto = null;
     if (session) {
       const { data } = await sb.from('votos_piloto_dia')
-        .select('piloto').eq('carrera', carrera).maybeSingle();
+        .select('piloto')
+        .eq('carrera', carrera)
+        .eq('user_id', session.user.id)
+        .maybeSingle();
       miVoto = data ? data.piloto : null;
     }
 
@@ -40,15 +43,15 @@ async function iniciarVotoPiloto(sb, contenedor, carrera) {
       if (!filas || !filas.length) {
         return '<p class="muted">Todavía no hay votos.</p>';
       }
+      // Solo agregados: nunca se muestra quién votó ni por quién votó cada usuario
       const total = filas.reduce((s, f) => s + Number(f.votos), 0);
+      const top = filas.slice(0, 3);
       return `
-        <p class="eyebrow">Va ganando</p>
-        <h3 class="display">${nombrePiloto(filas[0].piloto)}</h3>
-        <ul class="votos-lista">
-          ${filas.map(f => `
-            <li>${nombrePiloto(f.piloto)}: ${f.votos} voto${f.votos == 1 ? '' : 's'}
-              (${Math.round(f.votos / total * 100)}%)</li>`).join('')}
-        </ul>`;
+        <p class="eyebrow">Podio provisorio</p>
+        <ol class="votos-lista">
+          ${top.map((f, i) => `
+            <li><b>${i + 1}.</b> ${nombrePiloto(f.piloto)} · ${Math.round(Number(f.votos) / total * 100)}%</li>`).join('')}
+        </ol>`;
     }
 
     async function render() {
@@ -67,14 +70,14 @@ async function iniciarVotoPiloto(sb, contenedor, carrera) {
       }
 
       if (e === 'cerrada' || miVoto) {
-        const info = miVoto ? `<p class="muted">Votaste por ${nombrePiloto(miVoto)}.</p>` : '';
+        const info = miVoto ? '<p class="muted">Tu voto ya está registrado.</p>' : '';
         contenedor.innerHTML = info + (await mostrarConteo());
         return;
       }
 
       // Ventana abierta y todavía no votó
       contenedor.innerHTML = `
-        <p>Elegí tu piloto del día (un voto, no se puede cambiar):</p>
+        <p>Elegí tu piloto del día:</p>
         <div class="voto-grid">
           ${DRIVERS.map(d => `<button class="btn-sm" data-piloto="${d.id}">${d.name}</button>`).join('')}
         </div>
@@ -84,7 +87,8 @@ async function iniciarVotoPiloto(sb, contenedor, carrera) {
         btn.addEventListener('click', async () => {
           const { error } = await sb.from('votos_piloto_dia').insert({
             carrera,
-            piloto: btn.dataset.piloto
+            piloto: btn.dataset.piloto,
+            user_id: session.user.id
           });
           if (error) {
             contenedor.querySelector('.voto-error').textContent =

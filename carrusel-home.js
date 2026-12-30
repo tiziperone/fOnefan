@@ -7,6 +7,9 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
   const MOSTRAR = true;  // true para mostrar el carrusel en la portada, false para ocultarlo
   if (!MOSTRAR) return;
 
+  const VOTO_ACTIVO = false; // false: el panel de votación queda oculto en el carrusel (se reactiva con true)
+  const NUM_PANELES = VOTO_ACTIVO ? 3 : 2;
+
   const OF1 = 'https://api.openf1.org/v1/';
   const TZ = 'America/Argentina/Buenos_Aires';
   const DIA_MS = 86400e3;
@@ -217,7 +220,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
   let authRegistrado = false;
 
   function irA(i) {
-    actual = (i + 3) % 3;
+    actual = (i + NUM_PANELES) % NUM_PANELES;
     paneles.forEach((el, k) => { el.hidden = k !== actual; });
     cont.querySelectorAll('.fdc-dots i').forEach((d, k) => d.classList.toggle('on', k === actual));
   }
@@ -349,23 +352,26 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
     catch (e) { console.warn('[carrusel] clima:', e.message); }
 
     sesEl = panelSesiones(fdsActual, clima);
-    votoEl = panelVoto(fdsActual);
+    votoEl = VOTO_ACTIVO ? panelVoto(fdsActual) : null;
 
     const nav = document.createElement('div');
     nav.className = 'fdc-nav';
+    const puntos = Array.from({ length: NUM_PANELES }, (_, k) => `<i data-i="${k}"></i>`).join('');
     nav.innerHTML = `
       <button type="button" data-d="-1" aria-label="Anterior">‹</button>
-      <div class="fdc-dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i></div>
+      <div class="fdc-dots">${puntos}</div>
       <button type="button" data-d="1" aria-label="Siguiente">›</button>`;
 
     cont.innerHTML = '';
-    cont.append(sesEl, votoEl, nav);
-    paneles = [v0, sesEl, votoEl];
+    cont.append(sesEl, ...(votoEl ? [votoEl] : []), nav);
+    paneles = votoEl ? [v0, sesEl, votoEl] : [v0, sesEl];
 
-    faseActual = faseVoto(fdsActual);
-    renderVoto(fdsActual, votoEl, faseActual);
+    if (votoEl) {
+      faseActual = faseVoto(fdsActual);
+      renderVoto(fdsActual, votoEl, faseActual);
+    }
 
-    if (window.foSupa && !authRegistrado) {
+    if (votoEl && window.foSupa && !authRegistrado) {
       authRegistrado = true;
       window.foSupa.auth.onAuthStateChange(() => {
         if (votoEl && votoEl.isConnected && faseActual === 'abierta') renderVoto(fdsActual, votoEl, 'abierta');
@@ -396,6 +402,7 @@ Vista 1: la portada de siempre (.fdc-v0). Vista 2: sesiones del fin de semana ac
         irA(esta);
         return;
       }
+      if (!votoEl) return;
       const fase = faseVoto(fdsActual);
       if (fase !== faseActual) {
         faseActual = fase;
