@@ -1,3 +1,4 @@
+const FO_LOC_2027 = {'bahrain-1':{l:'Sakhir',c:'Bahrain'},'jeddah-1':{l:'Jeddah',c:'Saudi Arabia'},'melbourne-2':{l:'Melbourne',c:'Australia'},'suzuka-2':{l:'Suzuka',c:'Japan'},'shanghai-1':{l:'Shanghai',c:'China'},'miami-1':{l:'Miami',c:'USA'},'montreal-6':{l:'Montreal',c:'Canada'},'monaco-6':{l:'Monte-Carlo',c:'Monaco'},'portimao-1':{l:'Portimão',c:'Portugal'},'silverstone-8':{l:'Silverstone',c:'UK'},'spielberg-3':{l:'Spielberg',c:'Austria'},'spa-francorchamps-4':{l:'Spa',c:'Belgium'},'hungaroring-3':{l:'Budapest',c:'Hungary'},'monza-7':{l:'Monza',c:'Italy'},'madring-1':{l:'Madrid',c:'Spain'},'baku-1':{l:'Baku',c:'Azerbaijan'},'istanbul-1':{l:'Istanbul',c:'Turkey'},'marina-bay-4':{l:'Singapore',c:'Singapore'},'austin-1':{l:'Austin',c:'USA'},'mexico-city-3':{l:'Mexico City',c:'Mexico'},'interlagos-2':{l:'São Paulo',c:'Brazil'},'las-vegas-1':{l:'Las Vegas',c:'USA'},'lusail-1':{l:'Lusail',c:'Qatar'},'yas-marina-2':{l:'Abu Dhabi',c:'UAE'}};
 const a0_0x5cc2ed = a0_0x6a02;
 (function (_0x1ad449, _0x5904a0) {
   const _0x537132 = a0_0x6a02,
@@ -2572,8 +2573,8 @@ async function a0_0x66f74b(_0x4285f6, _0x23d278) {
     _0x24af6e = _0x5983df ? a0_0x484245[_0x392926(0x484)]['find'](_0x16e1fc => _0x16e1fc[_0x392926(0x42a)] === _0x4285f6) : (await a0_0x2f11fb().catch(() => a0_0x4722c6['hist'] || []))[_0x392926(0x343)](_0x573861 => _0x573861['id'] === _0x4285f6);
   if (!_0x24af6e) return;
   const _0x116f64 = _0x5983df ? _0x24af6e[_0x392926(0x42a)] : _0x24af6e['id'],
-    _0x29add6 = _0x24af6e[_0x392926(0x5da)] || (await a0_0x2f11fb().catch(() => a0_0x4722c6['hist'] || [])).find(h => h.id === _0x116f64)?.locality || '',
-    _0x56583f = _0x24af6e[_0x392926(0x1e4)] || (await a0_0x2f11fb().catch(() => a0_0x4722c6['hist'] || [])).find(h => h.id === _0x116f64)?.country || '',
+    _0x29add6 = _0x24af6e[_0x392926(0x5da)] || (FO_LOC_2027[_0x116f64] || {}).l || (await a0_0x2f11fb().catch(() => a0_0x4722c6['hist'] || [])).find(h => h.id === _0x116f64)?.locality || '',
+    _0x56583f = _0x24af6e[_0x392926(0x1e4)] || (FO_LOC_2027[_0x116f64] || {}).c || (await a0_0x2f11fb().catch(() => a0_0x4722c6['hist'] || [])).find(h => h.id === _0x116f64)?.country || '',
     _0x433a2a = _0x5983df ? _0x24af6e[_0x392926(0x220)] : _0x24af6e[_0x392926(0x5f5)],
     _0x4c0d2a = a0_0x2ac334[_0x56583f] || '🏁',
     _0x1a7e3b = {
