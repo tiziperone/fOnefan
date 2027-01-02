@@ -1,4 +1,5 @@
-const FO_LOC_2027 = {'bahrain-1':{l:'Sakhir',c:'Bahrain'},'jeddah-1':{l:'Jeddah',c:'Saudi Arabia'},'melbourne-2':{l:'Melbourne',c:'Australia'},'suzuka-2':{l:'Suzuka',c:'Japan'},'shanghai-1':{l:'Shanghai',c:'China'},'miami-1':{l:'Miami',c:'USA'},'montreal-6':{l:'Montreal',c:'Canada'},'monaco-6':{l:'Monte-Carlo',c:'Monaco'},'portimao-1':{l:'Portimão',c:'Portugal'},'silverstone-8':{l:'Silverstone',c:'UK'},'spielberg-3':{l:'Spielberg',c:'Austria'},'spa-francorchamps-4':{l:'Spa',c:'Belgium'},'hungaroring-3':{l:'Budapest',c:'Hungary'},'monza-7':{l:'Monza',c:'Italy'},'madring-1':{l:'Madrid',c:'Spain'},'baku-1':{l:'Baku',c:'Azerbaijan'},'istanbul-1':{l:'Istanbul',c:'Turkey'},'marina-bay-4':{l:'Singapore',c:'Singapore'},'austin-1':{l:'Austin',c:'USA'},'mexico-city-3':{l:'Mexico City',c:'Mexico'},'interlagos-2':{l:'São Paulo',c:'Brazil'},'las-vegas-1':{l:'Las Vegas',c:'USA'},'lusail-1':{l:'Lusail',c:'Qatar'},'yas-marina-2':{l:'Abu Dhabi',c:'UAE'}};
+const ERG_2027 = {'bahrain':'bahrain','saudi':'jeddah','australia':'albert_park','japon':'suzuka','china':'shanghai','miami':'miami','canada':'villeneuve','monaco':'monaco','portugal':'portimao','silverstone':'silverstone','austria':'red_bull_ring','belgica':'spa','hungria':'hungaroring','monza':'monza','madrid':'madring','azerbaiyan':'baku','turquia':'istanbul','singapur':'marina_bay','usa':'americas','mexico':'rodriguez','brasil':'interlagos','lasvegas':'vegas','qatar':'losail','abudhabi':'yas_marina'};
+const FO_LOC_2027 = {'bahrain':{l:'Sakhir',c:'Bahrain'},'jeddah':{l:'Jeddah',c:'Saudi Arabia'},'albert_park':{l:'Melbourne',c:'Australia'},'suzuka':{l:'Suzuka',c:'Japan'},'shanghai':{l:'Shanghai',c:'China'},'miami':{l:'Miami',c:'USA'},'villeneuve':{l:'Montreal',c:'Canada'},'monaco':{l:'Monte-Carlo',c:'Monaco'},'portimao':{l:'Portimão',c:'Portugal'},'silverstone':{l:'Silverstone',c:'UK'},'red_bull_ring':{l:'Spielberg',c:'Austria'},'spa':{l:'Spa',c:'Belgium'},'hungaroring':{l:'Budapest',c:'Hungary'},'monza':{l:'Monza',c:'Italy'},'madring':{l:'Madrid',c:'Spain'},'baku':{l:'Baku',c:'Azerbaijan'},'istanbul':{l:'Istanbul',c:'Turkey'},'marina_bay':{l:'Singapore',c:'Singapore'},'americas':{l:'Austin',c:'USA'},'rodriguez':{l:'Mexico City',c:'Mexico'},'interlagos':{l:'São Paulo',c:'Brazil'},'vegas':{l:'Las Vegas',c:'USA'},'losail':{l:'Lusail',c:'Qatar'},'yas_marina':{l:'Abu Dhabi',c:'UAE'}};
 const a0_0x5cc2ed = a0_0x6a02;
 (function (_0x1ad449, _0x5904a0) {
   const _0x537132 = a0_0x6a02,
@@ -1236,7 +1237,7 @@ function a0_0x281961() {
     'sprint': (SESS_2027[_0x4c3d61['id']] || []).some(_s => _s[0] === 'Carrera Sprint'),
     'flag': _0x4c3d61[_0xfdc274(0x277)],
     'circuit': (a0_0xcaf996.find(_t => _t.id === CIRC_2027[_0x4c3d61['id']]) || {}).name || '',
-    'circuitId': CIRC_2027[_0x4c3d61['id']] || null,
+    'circuitId': ERG_2027[_0x4c3d61['id']] || null,
     'circuitUrl': null,
     'country': '',
     'locality': '',
