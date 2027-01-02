@@ -2660,6 +2660,7 @@ function renderRecuadroFav(user) {
     </div>
     <div>🏎️ ${esc(pilotoNombre)}${pilotoPts != null ? ' · <b>' + pilotoPts + ' pts</b>' : ''}</div>
     <div>🛡️ ${esc(nombreEscuderia(f.escuderia_fav))}${teamPts != null ? ' · <b>' + teamPts + ' pts</b>' : ''}</div>`;
+}
 
 async function abrirFavoritos(f) {
   const cuerpo = $('#mBody');
@@ -2728,5 +2729,4 @@ function agregarEstrellasFav() {
       `<button class="fav-btn" data-fav="escuderia" data-id="${esc(idEscuderia(nombre))}" aria-label="Favorito">☆</button>`);
   });
   tarjetasFavRefrescar();
-}
 }})();
